@@ -69,6 +69,18 @@ public class BoardControllerTests {
     }
 }
 
+    @Test
+    public void testRegister() throws Exception{
+        
+        String resultPage = mockMvc.perform(MockMvcRequestBuilders.post("/board/register")
+                .param("title", "BoardControllerTests 제목2")
+                .param("content","BoardControllerTests 내용2" )
+                .param("writer", "BoardControllerTests 작성자2")
+                ).andReturn().getModelAndView().getViewName();
+        
+        log.info("BoardController log " + resultPage );
+    }
+
 ```
 테스트 클래스의 선언부에는 @WebAppConfiguration  어노테이션을 적용함
 @WebAppConfiguration은 Servley의 ServletContext를 이용하기 위해서 인데,   
