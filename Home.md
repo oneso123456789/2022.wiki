@@ -1,1 +1,3 @@
-Welcome to the 2022 wiki!
+코딩 테스트 문제 연습 백준 or 코드업
+협업 프로그램 노션 or 슬랙 숙지
+코드 리뷰 프로그램 github 숙지
