@@ -161,3 +161,8 @@ updatedate date DEFAULT SYSDATE
 alter table tbl_board add CONSTRAINT pk_board
 PRIMARY key(bno);
 ```
+
+테이블을 생성할 때 제약조건으로 PK를 지정하고 PK의 이름이 `pk_board`라고 지정하였음   
+데이터베이스에서 PK는 상당히 중요한 의미를 가지는데, 흔히 말하는 `식별자`의 의미와 `인덱스`의 의미를 가짐   
+
+// 2022-04-16 오후 9시 07분 여기까지
