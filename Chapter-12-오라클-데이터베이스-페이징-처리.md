@@ -87,3 +87,12 @@ insert into tbl_board (bno, title, content, writer)
 commit 후에 `select count(*) from tbl_board`를 실행해 보면 데이터 수가 엄청나게 늘어난 것을 확인할 수 있음
 대충 300만건정도를 넣으라고 했지만 나는 20만건 정도만 넣어줌   
 
+
+
+데이터가 많아지면 정렬에 그만큼의 시간을 소모하게 됨   
+고의적으로 bno라는 칼럼의 값에다 1을 추가한 값을 역순으로 정렬하는 SQL을 만든다면 다음과 같음   
+`select * from tbl_board order by bno + 1 desc;`   
+
+연산 작업이 추가되기는 했지만 SQL문의 결과가 나오는데 얼마 차이가 없었음    
+아마도 나는 반복적으로 몇 번 실행해서 데이터베이스가 메모리상에 보관하는 데이터를 가져와서 그런거 같음   
+
