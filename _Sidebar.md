@@ -3,5 +3,7 @@
 [서버 리부팅](https://github.com/oneso123456789/2022/wiki/EC2%EC%83%81%EC%9D%98-ubuntu-%EC%9E%AC%EB%B6%80%ED%8C%85%EC%8B%9C-oracle-tomcat--%EC%8B%A4%ED%96%89%EB%B2%95)   
 ## Controller 테스트 구현
 [MockMvc](https://github.com/oneso123456789/2022/wiki/MockMvc-Controller-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+# Part
+Part 03
 ## Chapter
-[12.오라클 데이터베이스 페이징 처리]
+[12.오라클 데이터베이스 페이징처리]
