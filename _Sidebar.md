@@ -4,6 +4,6 @@
 ## Controller 테스트 구현
 [MockMvc](https://github.com/oneso123456789/2022/wiki/MockMvc-Controller-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 # Part
-Part 03
-## Chapter
+## Part 03
+### Chapter
 [12.오라클 데이터베이스 페이징처리]
