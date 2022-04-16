@@ -143,4 +143,21 @@ SQL문의 실행 계획은 P274 그림과 같은 모습을 가지게됨
 SQL의 실행 계획에서 주의해서 봐야 하는 부분은
 1) SORT를 하지 않았다는 점
 2) TBL_BOARD를 바로 접근하는 것이 아니라 PK_BOARD를 이용해서 접근한점
-3) 
+3) RANGE SCAN DESCENDING, BY INDEX ROWID로 접근했다는점   
+
+
+### 12.2.1 PK_BOARD라는 인덱스
+tbl_board 테이블을 생성했을 때의 SQL을 다시 한 번 살펴보겠음
+```
+create TABLE tbl_board(
+bno NUMBER(10,0),
+title VARCHAR2(200) not null,
+content varchar2(2000) not null,
+writer varchar2(50) not NULL,
+regdate date DEFAULT SYSDATE,
+updatedate date DEFAULT SYSDATE
+);
+
+alter table tbl_board add CONSTRAINT pk_board
+PRIMARY key(bno);
+```
