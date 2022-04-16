@@ -3,5 +3,5 @@
 협업 프로그램 노션 or 슬랙 숙지   
 
 코드 리뷰 프로그램 github 숙지   
-* test
-  aa
+* test  
+**  aa
