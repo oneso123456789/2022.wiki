@@ -80,3 +80,10 @@ p270의 그림의 내용을 해석하자면 `TBL_BOARD`테이블을 `FULL`로 �
 insert into tbl_board (bno, title, content, writer)
 (select seq_board.nextval, title, content, writer from tbl_board);
 ```
+
+위의 insert문을 여러 번 실행하게 되면 현재 tbl_board 테이블의 데이터 수만큼 다시 insert가 진행됨   
+결과를 보면 insert문을 실행할 때마다 2배씩 데이터가 늘어나게 됨   
+
+commit 후에 `select count(*) from tbl_board`를 실행해 보면 데이터 수가 엄청나게 늘어난 것을 확인할 수 있음
+대충 300만건정도를 넣으라고 했지만 나는 20만건 정도만 넣어줌   
+
