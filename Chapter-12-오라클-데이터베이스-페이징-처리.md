@@ -76,7 +76,7 @@ p270의 그림의 내용을 해석하자면 `TBL_BOARD`테이블을 `FULL`로 �
 여러 상황에 따라서 데이터베이스는 실행 계획을 다르게 작성함   
 
 테스트를 위해서 데이터가 좀 많아지도록 아래의 SQL을 여러 번 실행해서 데이터를 수 백 만개로 만든 후에 커밋을 함
-```oracle
+```sql
 -- 재귀 복사를 통해서 데이터의 개수를 늘린다, 반복해서 여러번 실행
 insert into tbl_board (bno, title, content, writer)
 (select seq_board.nextval, title, content, writer from tbl_board);
