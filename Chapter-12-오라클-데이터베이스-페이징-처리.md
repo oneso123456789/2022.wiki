@@ -291,7 +291,10 @@ SQL에서는 `order by bno desc`와 같은 조건은 데이터베이스 상황�
 반면에 힌트는 개발자가 데이터베이스에 어떤 방식으로 실행해 줘야 하는지를 명시함   
 따라서 조금 강제성이 부여되는 방식임   
 ```SQL
-dd
+select * from tbl_board order by bno desc;
+
+select /*+INDEX_DESC (tbl_board pk_board) */*
+from tbl_board;
 ```
 
 
