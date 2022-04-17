@@ -249,8 +249,11 @@ PK_BOARD 인덱스가 앞에서부터 찾아서 내려가는 주고를 이용하
 
 ```sql
 select * from tbl_board order by bno;
-라고 책에 표시됨 그러나 이 방법은 order by만을 사용하기 때문에
-내 생각엔
+```
+위 SQL문은 실행 계획상으로 PK_BOARD 인덱스에 먼저 접근하고, TBL_BOARD를   
+이용하는 것을 볼 수 있음   
+SORT가 없기 때문에 0초에 가까운 성능을 보여줌
+```sql
 select 
     /*+ INDEX_asc(tbl_board pk_board)  */
     *
@@ -258,7 +261,7 @@ select
         tbl_board
     where bno > 0;
 ```
-
+이 SQL문이 index를 이용해서 정순으로 정렬하는 방식임
 
 
 
