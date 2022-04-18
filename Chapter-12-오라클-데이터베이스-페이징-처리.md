@@ -337,6 +337,19 @@ select /*+ FULL(tbl_board) */ * from tbl_board order by bno desc;
 따라서 실행속도가 현저히 느리고다 판단할수 있음    
 <br><br>
 
-12.3.4 INDEX_ASC, INDEX_DESC 힌트
-흔히 목록페이지에서 가장 많이 사용하는 힌트는 인덱스와 관련된 `INDEX
+### 12.3.4 INDEX_ASC, INDEX_DESC 힌트
+흔히 목록페이지에서 가장 많이 사용하는 힌트는 인덱스와 관련된    
+`INDEX_ASC`,`INDEX_DESC`힌트임    
+이 힌트들은 ASC/DESC에서 알 수 있듯이 인덱스를 순서대로 이용할 것인지 역순으로 
+이용할 것인지를 지정하는것임   
+<br>
+INDEX_ASC/DESC 힌트는 주로 `order by`를 위해서 사용한다고 생각하면됨   
+인덱스 자체가 정렬을 해 둔 상태이므로 이를 통해서 SORT 과정을   
+생략하기 위한 용도임   
+
+INDEX_ASC/DESC 힌트는 테이블 이름과 인덱스 이름을 같이 파라미터로 사용함   
+```sql
+select /*+ INDEX_ASC(tbl_board pk_board) */ / from tbl_board
+where bno > 0;
+```
 
