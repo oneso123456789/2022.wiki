@@ -330,4 +330,6 @@ FULL 힌트는 테이블의 모든 데이터를 스캔하기 때문에 데이터
 ```sql
 select /*+ FULL(tbl_board) */ * from tbl_board order by bno desc;
 ```
+<br>
+
 
