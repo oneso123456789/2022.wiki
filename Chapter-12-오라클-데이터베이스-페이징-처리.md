@@ -352,4 +352,16 @@ INDEX_ASC/DESC 힌트는 테이블 이름과 인덱스 이름을 같이 파라�
 select /*+ INDEX_ASC(tbl_board pk_board) */ * from tbl_board
 where bno > 0;
 ```
+<br>
+
+INDEX_ASC,DESC를 이용하는 경우에는 동일한 조건의 order by 구문을 작성하지 않아도 됨   
+예를 들어, 위의 SQL문에서 아무런 order by 조건이 없어도 bno의 순번을 통해서    
+접근하기 때문에 `order by bno asc`구문은 필요가 없음
+
+## 12.4 ROWNUM과 인라인뷰
+페이징 처리를 위해서 역순으로 게시물의 목록을 조회하는 작업이 성공했다면,   
+이제는 전체가 아닌 필요한 만큼의 데이터를 가져오는 방식에 대해서 알아야함   
+(오늘 생긴 오류도 전체 목록의 데이터 20만건을 list페이지로 가져오려다가 생김)   
+
+오라클 db는 
 
