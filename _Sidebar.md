@@ -3,8 +3,8 @@
 [서버 리부팅](https://github.com/oneso123456789/2022/wiki/EC2%EC%83%81%EC%9D%98-ubuntu-%EC%9E%AC%EB%B6%80%ED%8C%85%EC%8B%9C-oracle-tomcat--%EC%8B%A4%ED%96%89%EB%B2%95)   
 ## Controller 테스트 구현
 [MockMvc](https://github.com/oneso123456789/2022/wiki/MockMvc-Controller-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+## [디버깅 일지](https://github.com/oneso123456789/2022/wiki/%EB%94%94%EB%B2%84%EA%B9%85%EC%9D%BC%EC%A7%80)
 
 # 코드로 배우는 스프링 웹 프로젝트 공부
-   * ## [디버깅 일지](https://github.com/oneso123456789/2022/wiki/%EB%94%94%EB%B2%84%EA%B9%85%EC%9D%BC%EC%A7%80)
    * ## Part 03
       * ### [12.오라클 데이터베이스 페이징처리](https://github.com/oneso123456789/2022/wiki/Chapter-12-%EC%98%A4%EB%9D%BC%ED%81%B4-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%ED%8E%98%EC%9D%B4%EC%A7%95-%EC%B2%98%EB%A6%AC)
