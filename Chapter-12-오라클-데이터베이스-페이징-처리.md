@@ -349,7 +349,7 @@ INDEX_ASC/DESC 힌트는 주로 `order by`를 위해서 사용한다고 생각�
 
 INDEX_ASC/DESC 힌트는 테이블 이름과 인덱스 이름을 같이 파라미터로 사용함   
 ```sql
-select /*+ INDEX_ASC(tbl_board pk_board) */ / from tbl_board
+select /*+ INDEX_ASC(tbl_board pk_board) */  from tbl_board
 where bno > 0;
 ```
 
