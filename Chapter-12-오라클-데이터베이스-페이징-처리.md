@@ -332,4 +332,11 @@ select /*+ FULL(tbl_board) */ * from tbl_board order by bno desc;
 ```
 <br>
 
+해당 SQL의 실행 계획을 보면 TBL_BOARD를 FULL로 접근하고, 다시 SORT가 적용된 것을 볼 수 있음   
+실행 시간은 모르겠지만 3657 COST를 소비함 위에 인덱스를 사용한 SQL문이 2264 COST를 소비한것에 비해서 매우 비효율적임   
+따라서 실행속도가 현저히 느리고다 판단할수 있음    
+<br><br>
+
+12.3.4 INDEX_ASC, INDEX_DESC 힌트
+흔히 목록페이지에서 가장 많이 사용하는 힌트는 인덱스와 관련된 `INDEX
 
