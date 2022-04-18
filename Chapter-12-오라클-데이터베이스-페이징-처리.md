@@ -296,6 +296,31 @@ select * from tbl_board order by bno desc;
 select /*+INDEX_DESC (tbl_board pk_board) */*
 from tbl_board;
 ```
+위의 두 SQL은 동일한 결과를 생성하는 SQL임   
+<br><br>   
 
+두번째 select문은 order by 조건이 없어도 동일한 결과가 나온 것에 주목해야함   
+select문에서 힌트를 부여했는데 힌트의 내용이 `tbl_board 테이블에 pk_board 인덱스를 역순으로 이용해 줄것`   
+이므로 실행 계획에서 이를 활용하고있는 것을 확인할 수 있음
+<br>
+
+오라클 데이터베이스에서 사용할 수 있는 힌트는 여러 종류가 있음   
+하지만 이에 대한 모든 내용을 설명하는 것은 너무 방대하기 때문에 자주 사용하는 몇가지만 정리하겠음   
+<br><br>
+
+### 12.3.2 힌트 사용 문법
+**select문을 작성할 때 힌트는 잘못 작성되어도 실행할 때는 무시되기만 하고 별도의 에러는 발생하지 않음**   
+
+#### 힌트의 문법
+```sql
+SELECT
+ /*+ Hint name(param) */ columm name,...
+FROM
+ table name
+```
+힌트 구문은 위의 예처럼`/*+`로 시작하고 `*/`로 마무리됨   
+힌트 자체는 SQL로 처리되지 않기 때문에 위의 그림처럼 뒤에 칼럼명이 나오더라도 별도의 `,`로 처리되지 않음   
+
+### 12.3.3 FULL 힌트
 
 
