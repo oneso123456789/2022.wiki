@@ -9,4 +9,4 @@
    * ## Part 03
       * ### [12.오라클 데이터베이스 페이징처리](https://github.com/oneso123456789/2022/wiki/Chapter-12-%EC%98%A4%EB%9D%BC%ED%81%B4-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%ED%8E%98%EC%9D%B4%EC%A7%95-%EC%B2%98%EB%A6%AC)
 
-# Head First 디자인패턴[]
+# Head First 디자인패턴[https://github.com/oneso123456789/2022/wiki/%ED%95%9C%EA%B2%8C%EC%8B%9C%EA%B8%80%EB%A1%9C-%EB%81%9D%EB%82%B4%EB%8A%94-%ED%97%A4%EB%93%9C-%ED%8D%BC%EC%8A%A4%ED%8A%B8-%EB%94%94%EC%9E%90%EC%9D%B8%ED%8C%A8%ED%84%B4%EC%A0%95%EB%A6%AC]
