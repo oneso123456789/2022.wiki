@@ -12,3 +12,28 @@ MyBatis는 SQL을 그대로 사용할 수 있기 때문에 인라인뷰를 이�
 
 `com.crow.domain` 패키지에 Criteria 이름의 클래스를 작성함   
 Criteria는 기준을 의미하지만 여기선 검색의 기준으로 사용함   
+``` java
+package com.crow.domain;
+
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+@Getter
+@Setter
+@ToString
+public class Criteria {
+    private int pageNum;
+    private int amount;
+
+    public Criteria() {
+        this(1, 10);
+    }
+
+    public Criteria(int pageNum, int amount) {
+        this.pageNum = pageNum;
+        this.amount = amount;
+    }
+}
+
+```
