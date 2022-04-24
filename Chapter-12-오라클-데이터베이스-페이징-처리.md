@@ -1,4 +1,4 @@
-# feedback
+# Feedback
 내용 정리가 너무 길고 난잡함 더 추려서 핵심적인 내용만 뽑아야함
 <br><br>
 
@@ -455,3 +455,11 @@ TBL_BOARD에서 데이터를 찾고 ROWNUM 값이 1이 된 데이터는 where �
 테이블의 모든 데이터를 찾아내지만 결과는 아무것도 나오지 않음   
 
 **이러한 이유로 SQL문을 작성할 때 ROWNUM 조건은 반드시 1이 포함되어야함**   
+수정된 SQL문은 다음과 같음
+``` sql
+-- ROWNUM은 반드시 1이 포함되도록 해야 한다.
+SELECT /*+ INDEX_DESC(tbl_board pk_board)*/
+    ROWNUM rn ,bno, title, content
+from tbl_board
+where rownum <= 20;
+```
