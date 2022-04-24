@@ -426,6 +426,10 @@ where bno > 0;
 한 페이지당 10개의 데이터를 출력한다고 가정하면 ROWNUM 조건을 WHERE구문에   
 추가해서 작성함
 ```sql
-
+SELECT /*+ INDEX_DESC(tbl_board pk_board)*/
+    ROWNUM rn ,bno, title, content
+from tbl_board
+where rownum <= 10;
 ```
-
+SQL 실행 결과는 가장 높은 번호의 게시물 10개만 출력되는 것을 볼 수 있음   
+이때 실행 계획은 
