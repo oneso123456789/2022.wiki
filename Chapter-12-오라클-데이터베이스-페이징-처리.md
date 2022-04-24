@@ -367,5 +367,56 @@ INDEX_ASC,DESC를 이용하는 경우에는 동일한 조건의 order by 구문�
 이제는 전체가 아닌 필요한 만큼의 데이터를 가져오는 방식에 대해서 알아야함   
 (오늘 생긴 오류도 전체 목록의 데이터 20만건을 list페이지로 가져오려다가 생김)   
 
-오라클 db는 
+오라클 db는 페이지 처리를 위해서 ROWNUM이라는 특별한 키워드를 사용해서 데이터에 순번을 붙여서 사용함   
+
+ROWNUM이란 한마디로 SQL이 실행된 결과에 넘버링을 해준다고 생각하면됨    
+
+ROWNUM은 실제 데이터가 아니라 테이블에서 데이터를 추출한 후에 처리되는 변수 이므로 
+상황에 따라서 그 값이 매번 달라질 수 있음   
+<br>
+
+우선 아무 조건을 적용하지 않고 tbl_board 테이블에 접근하고 각 데이터에 ROWNUM을 적용하면   
+SQL에 아무 조건이 없기 때문에 데이터는 테이블에 섞여 있는 상태 그대로 나옴   
+
+다음으로 FULL힌트를 사용한 SQL을 조회하고 다시 정렬한 방식임   
+```sql
+select /* + FULL(tbl_board)*/
+    rownum rn , bno, title
+from tbl_board where bno > 0
+order by bno;
+```
+결과를 보면 역시 ROWNUM과 상관없이 정렬과정에서 뒤로 밀리는것을 볼 수 있음    
+
+이를 통해서 알 수 있는 사실은 ROWNUM이라는 것은 데이터를 가져올때 적용되는것이고,   
+이 후에 정렬 과정에서는 ROWNUM이 변경되지 않는다는 점임   
+다른말로는 정렬은 나중에 처리된다는 뜻도 됨
+<br>
+
+### 12.4.1 인덱스를 이용한 접근 시 ROWNUM
+ROWNUM의 의미가 테이블에서 데이터를 가져오면서 붙는 번호라는 사실을 기억해보면   
+결국 문제는 테이블에 어떤 순서로 접근하는가에 따라서 ROWNUM 값은 바뀔 수 있다는 뜻이 됨   
+
+만일 PK_BOARD 인덱스를 통해서 접근한다면 다음과 같은 과정으로 접근됨
+1) PK_BOARD 인덱스를 통해서 테이블에 접근
+2) 접근한 데이터에 ROWNUM 부여
+다음과 같은 조건의 SQL문은 아래와 같으며
+```sql
+SELECT /*+ INDEX_ASC(tbl_board pk_board)*/
+    ROWNUM rn ,bno, title, content
+from tbl_board;
+```   
+
+SQL문은 힌트를 이용해서 tbl_board 테이블을 pk_board의 순번으로 접근함   
+따라서 가장 먼저 찾은 데이터부터 ROWNUM 1을 부여함   
+
+이때 만약 역순으로 테이블에 접근한다면 반대로 bno 값이 가장 큰 값에 ROWNUM 1을 부여해줌
+SQL문은 다음과 같음
+```
+SELECT /*+ INDEX_DESC(tbl_board pk_board)*/
+    ROWNUM rn ,bno, title, content
+from tbl_board
+where bno > 0;
+```
+굳이 차이점을 나열하자면 index를 desc로 정렬하고 조건문으로 bno 값이 0보다 큰 칼럼만 찾아옴   
+
 
