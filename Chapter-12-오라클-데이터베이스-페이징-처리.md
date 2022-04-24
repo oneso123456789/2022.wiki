@@ -491,4 +491,26 @@ FROM(
       FROM ...
     )
 ```
-이런 형태로 작성함
+이런 형태로 작성함   
+
+따라서 인라인뷰를 적용한 2페이지 데이터의 처리는 다음과 같음
+```
+SELECT
+    bno,
+    title,
+    content
+FROM
+    (
+        SELECT /*+ INDEX_DESC(tbl_board pk_board)*/
+            ROWNUM rn,
+            bno,
+            title,
+            content
+        FROM
+            tbl_board
+        WHERE
+            ROWNUM <= 20
+    )
+WHERE
+    rn > 10;
+```
