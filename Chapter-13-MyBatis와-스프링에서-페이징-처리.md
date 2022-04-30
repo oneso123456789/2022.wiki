@@ -140,3 +140,19 @@ src/test/java 내에 BoardMapperTests 클래스에 testPaging() 메서드를 추
         list.forEach(board -> log.info(board.getBno()));
     }
 ```
+
+SQL에 문제가 없다는 것을 확인했다면 이제 Criteria 객체 내부의 값을 이용해서    
+SQL이 동작하도록 해야함   
+
+위의 SQL문에 나온 where(조건문)rownum <= 20 and rn > 10 의 정수부분의 값은    
+pageNum과 amount를 이용해서 조절해야 하는 값임
+
+인라인뷰 안쪽의 조건문은 pageNum * amount의 값 즉 몇개의 결과를 가져올 것인지
+인라인뷰 바깥쪽의 조건문은 (pageNum - 1) * amount은 어느 부분부터   
+결과를 보여줄것인지 나타냄   
+(내가 사용한 Criteria객체는 pageNum = 1이고 amount=10이므로 10개의 결과를 페이지   
+하나에 0번부터 보여달라는 SQL문이됨)
+
+MyBatis를 통해서 SQL의 조건문으로 수정해주면됨
+
+<!-- 2022-04-30 오후 9:22분 여기까지함 -->
