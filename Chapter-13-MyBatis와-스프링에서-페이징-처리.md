@@ -12,6 +12,7 @@ MyBatis는 SQL을 그대로 사용할 수 있기 때문에 인라인뷰를 이�
 
 `com.crow.domain` 패키지에 Criteria 이름의 클래스를 작성함   
 Criteria는 기준을 의미하지만 여기선 검색의 기준으로 사용함   
+#### Criteria.class
 ``` java
 package com.crow.domain;
 
@@ -53,7 +54,7 @@ SQL문 구문 처리가 필요한 상황에선 복잡하게 작성됨
 com.crow.mapper 패키지의 BoardMapper 인터페이스에 
 위에 Criteria 타입을 파라미터로 사용하는 getListWithPaging() 메서드를 작성    
 <br>
-
+#### BoardMapper 인터페이스
 ```java
 package com.crow.mapper;
 
@@ -87,7 +88,7 @@ public interface BoardMapper {
 ```
 
 그리고 src/main/resources의 BoardMapper.xml에 getListWithPaging에 해당하는 태그를 추가   
-
+#### BoardMapper.xml의 일부
 ```xml
 <select id="getListWithPaging" resultType="com.crow.domain.BoardVO">
         <![CDATA[
@@ -99,9 +100,13 @@ public interface BoardMapper {
                 rownum rn, bno, title, content, writer, regdate, updatedate
             from
                 tbl_board
-            where rownum <= #{pageNum} * #{amount}
+            where 
+                  rownum <= #{pageNum} * #{amount}
+// MyBatis 사용전= rownum <= 20
             )
-        where rn > (#{pageNum} -1) * #{amount}
+        where 
+              rn > (#{pageNum} -1) * #{amount}
+// MyBatis 사용전 = rn > 10
         ]]>
     </select>
 ```
