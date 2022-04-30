@@ -101,12 +101,13 @@ public interface BoardMapper {
             from
                 tbl_board
             where 
-                  rownum <= #{pageNum} * #{amount}
-// MyBatis 사용전= rownum <= 20
+                rownum <= #{pageNum} * #{amount}
+/* mybatis 사용전 = rownum <= 20 */
+          
             )
         where 
-              rn > (#{pageNum} -1) * #{amount}
-// MyBatis 사용전 = rn > 10
+            rn > (#{pageNum} -1) * #{amount}
+/* MyBatis 사용전 = rn > 10 */
         ]]>
     </select>
 ```
