@@ -37,3 +37,8 @@ public class Criteria {
 }
 
 ```
+
+Criteria 클래스의 용도는 pageNum과 amount 값을 같이 전달하는 용도지만 생성자를 통해서   
+기본값을 1페이지, 10개로 지정해서 처리   
+(내가 페이징 처리하는 경우 따라서 변경하면됨)   
+lombok을 이용해서 getter/setter를 생성함   
