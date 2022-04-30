@@ -50,8 +50,8 @@ SQL문 구문 처리가 필요한 상황에선 복잡하게 작성됨
 (SQL문이 길어지고 복잡해지면 개인적으론 XML로 처리하는것이 더 알아보기 쉽고 관리하기
 쉽다는대 책 발행 년도가 19년도임 22년인 지금은 어떨지 모름)   
 
-com.crow.mapper 패키지의 BoardMapper에 위에 Criteria 타입을 파라미터로 사용하는   
-getListWithPaging() 메서드를 작성   
+com.crow.mapper 패키지의 BoardMapper 인터페이스에 
+위에 Criteria 타입을 파라미터로 사용하는 getListWithPaging() 메서드를 작성    
 <br>
 
 ```java
@@ -85,3 +85,5 @@ public interface BoardMapper {
 }
 
 ```
+
+그리고 src/main/
