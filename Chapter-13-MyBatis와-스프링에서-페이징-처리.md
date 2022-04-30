@@ -86,4 +86,22 @@ public interface BoardMapper {
 
 ```
 
-그리고 src/main/
+그리고 src/main/resources의 BoardMapper.xml에 getListWithPaging에 해당하는 태그를 추가   
+
+```xml
+<select id="getListWithPaging" resultType="com.crow.domain.BoardVO">
+        <![CDATA[
+        select
+            bno, title, content, writer, regdate, updatedate
+        from
+            (
+            select /*+INDEX_DESC(tbl_board pk_board) */
+                rownum rn, bno, title, content, writer, regdate, updatedate
+            from
+                tbl_board
+            where rownum <= #{pageNum} * #{amount}
+            )
+        where rn > (#{pageNum} -1) * #{amount}
+        ]]>
+    </select>
+```
