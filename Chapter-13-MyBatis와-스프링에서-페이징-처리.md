@@ -42,3 +42,18 @@ Criteria 클래스의 용도는 pageNum과 amount 값을 같이 전달하는 용
 기본값을 1페이지, 10개로 지정해서 처리   
 (내가 페이징 처리하는 경우 따라서 변경하면됨)   
 lombok을 이용해서 getter/setter를 생성함   
+<br><br>
+
+## 13.1 MyBatis 처리와 테스트
+BoardMapper는 인터페이스와 어노테이션을 이용하기 때문에 페이징 처리와 같이 경우에 따라   
+SQL문 구문 처리가 필요한 상황에선 복잡하게 작성됨   
+(SQL문이 길어지고 복잡해지면 개인적으론 XML로 처리하는것이 더 알아보기 쉽고 관리하기
+쉽다는대 책 발행 년도가 19년도임 22년인 지금은 어떨지 모름)   
+
+com.crow.mapper 패키지의 BoardMapper에 위에 Criteria 타입을 파라미터로 사용하는   
+getListWithPaging() 메서드를 작성   
+<br>
+
+```java
+
+```
