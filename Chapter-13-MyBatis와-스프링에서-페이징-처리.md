@@ -165,7 +165,7 @@ BoardController와 BoardService 역시 전달되는 파라미터들을 받는 �
 BoardService는 Criteria를 파라미터로 처리하도록 BoardService 인터페이스와   
 BoardServiceImpl 클래스를 수정함
 
-### BoardSerivce 인터페이스 수정
+#### BoardSerivce 인터페이스 수정
 ```java
 package com.crow.service;
 
@@ -191,7 +191,7 @@ public interface BoardService {
 ```   
 인터페이스가 수정되었으니 동일한 패키지에 인터페이스를 
 구현하는 클래스또한 수정해줘야함
-### BoardServiceImpl 클래스 수정
+#### BoardServiceImpl 클래스 수정
 ```java
  /*
      * @Override public List<BoardVO> getList() { // TODO Auto-generated method stub
@@ -208,3 +208,8 @@ public interface BoardService {
         return mapper.getListWithPaging(cri);
     }
 ```
+또한 원칙적으론 BoardService쪽에 대한 수정이 이루어 졌으니 이에 대한 테스트를 진행해야함   
+메서드를 수정하면 이미 작성된 테스트 코드 또한 오류가 발생함   
+그러니 다음과 같이 수정하겠음   
+
+#### src/test/java 밑의 BoardServiceTests 클래스의 일부
