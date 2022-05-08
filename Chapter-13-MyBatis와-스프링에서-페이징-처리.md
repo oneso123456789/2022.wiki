@@ -156,3 +156,55 @@ pageNum과 amount를 이용해서 조절해야 하는 값임
 MyBatis를 통해서 SQL의 조건문으로 수정해주면됨
 
 <!-- 2022-04-30 오후 9:22분 여기까지함 -->
+
+## 13.2 BoardController와 BoardService 수정
+페이징 처리는 브라우저에서 들어오는 정보를 기준으로 동작하기 때문에   
+BoardController와 BoardService 역시 전달되는 파라미터들을 받는 형태로 수정해야함   
+
+### 13.2.1 BoardService 수정
+BoardService는 Criteria를 파라미터로 처리하도록 BoardService 인터페이스와   
+BoardServiceImpl 클래스를 수정함
+
+### BoardSerivce 인터페이스 수정
+```java
+package com.crow.service;
+
+import java.util.List;
+
+import com.crow.domain.BoardVO;
+import com.crow.domain.Criteria;
+
+public interface BoardService {
+
+    public void register(BoardVO board);
+
+    public BoardVO get(Long bno);
+
+    public boolean modify(BoardVO board);
+
+    public boolean remove(Long bno);
+
+//    public List<BoardVO> getList();
+
+    public List<BoardVO> getList(Criteria cri);
+}
+```   
+인터페이스가 수정되었으니 동일한 패키지에 인터페이스를 
+구현하는 클래스또한 수정해줘야함
+### BoardServiceImpl 클래스 수정
+```java
+ /*
+     * @Override public List<BoardVO> getList() { // TODO Auto-generated method stub
+     * 
+     * log.info("getList......");
+     * 
+     * return mapper.getList(); }
+     */
+
+    @Override
+    public List<BoardVO> getList(Criteria cri) {
+        // TODO Auto-generated method stub
+        log.info("get List with criteria: " + cri);
+        return mapper.getListWithPaging(cri);
+    }
+```
