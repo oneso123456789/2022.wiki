@@ -98,6 +98,7 @@ this.prev = this.startPage > 1;
 #### 다음(next)계산
 ```java
 this.next = this.endPage < realEnd;
+```
 
 ## 14.2 페이징 처리를 위한 클래스 설계
 화면에 페이징 처리를 위해서 위와 같이 여러 정보가 필요하다면 클래스를 구성해서 처리하는   
@@ -110,5 +111,4 @@ com.crow.domain package에 PageDTO 클래스를 설계함
 #### PageDTO 클래스
 ```java
 
-```
 ```
