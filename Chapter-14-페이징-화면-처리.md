@@ -36,7 +36,8 @@ URL의 파라미터를 이용해서 정상적으로 원하는 페이지로 이�
 흔히들 페이지를 계산할 때 시작 번호를 먼저 하려고 하지만,   
 오히려 끝 번호를 먼저 계산해 두는 것이 수월함   
 끝 번호는 다음과 같은 공식으로 구할 수 있음(페이지 번호가 10개씩 보인다고 가정함)   
-##### 페이징의 끝 번호(endPage)계산
+
+#### 페이징의 끝 번호(endPage)계산
 ```java
 this.endPage = int(Math.ceil(페이지번호 /10.0)) * 10;
 ```
@@ -53,7 +54,31 @@ Math.ceil()은 소수점을 올림으로 처리하기 때문에 다음과 같은
 
 만일 화면에 10개씩 보여준다면 시작 번호(startPage)는 무조건 끝 번호(endPage)에서 9라는 값을 뺀 값이 됨
 
-##### 페이징의 시작 번호(startPage)계산
+#### 페이징의 시작 번호(startPage)계산
 ```java
 this.startPage = this.endPage - 9;
 ```
+<br><br>
+
+끝 번호(endPage)는 전체 데이터 수 (total)에 의해서 영향을 받음   
+예를 들어, 10개씩 보여주는 경우 전체 데이터 수(total)가 80개라고 가정하면   
+끝 번호(endPage)는 10이 아닌 8이 되어야만 함   
+
+만일 끝 번호(endPage)와 한 페이지당 출력되는 데이터 수(amount)의 곱이   
+전체 데이터 수(total) 보다 크다면 끝 번호(endPage)는 다시 total을 이용해서    
+다시 계산되어야함   
+
+#### total을 통한 endPage의 재계산
+```java
+realEnd = (int) (Math.ceil((total * 1.0) / amount));
+
+if(realEnd < this.endPage){
+  this.endPage = realEnd;
+}
+```
+
+먼저 전체 데이터 수(total)를 이용해서 진짜 끝 페이지(realEnd)가 몇 번까지 되는지를 계산   
+만일 진짜 끝 페이지(realEnd)가 구해둔 끝 번호(endPage)보다 작다면 끝 번호는   
+작은값이 되어야함   
+
+**이전(prev)과 다음(next)**
