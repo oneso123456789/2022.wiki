@@ -91,3 +91,24 @@ if(realEnd < this.endPage){
 ```java
 this.prev = this.startPage > 1;
 ```
+
+다음(next)으로 가는 링크의 경우 위의 realEnd가 끝 번호(endPage)보다 큰 경우에만   
+존재하게 됨
+
+#### 다음(next)계산
+```java
+this.next = this.endPage < realEnd;
+
+## 14.2 페이징 처리를 위한 클래스 설계
+화면에 페이징 처리를 위해서 위와 같이 여러 정보가 필요하다면 클래스를 구성해서 처리하는   
+방식도 꽤 편한 방식이 될 수 있음   
+
+클래스를 구성하면 Controller 계층에서 JSP 화면에 전달할 때에도 객체를 생성해서   
+Model에 담아 보내는 과정이 단순해지는 점도 있음   
+
+com.crow.domain package에 PageDTO 클래스를 설계함
+#### PageDTO 클래스
+```java
+
+```
+```
