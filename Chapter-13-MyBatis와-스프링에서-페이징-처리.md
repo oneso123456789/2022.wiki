@@ -246,3 +246,21 @@ pageNum과 amount를 처리하기 위해서 아래와 같이 수정함
         model.addAttribute("list", service.getList(cri));
     }
 ```
+
+Criteria 클래스를 하나 만들어 두면 위와 같이 편하게 하나의 타입만으로   
+파라미터나 리턴 타입을 사용할 수 있기 때문에 여러모로 편리함   
+<br>
+
+BoardController 역시 이전에 테스트를 진행했으므로,   
+pageNum, amount를 파라미터로 테스트를 진행   
+
+#### src/test/java 밑의 BoardControllerTests 클래스의 일부
+```java
+    @Test
+    public void testListWithPaging() throws Exception{
+        log.info(mockMvc.perform(MockMvcRequestBuilders.get("/board/list")
+                .param("pageNum", "2")
+                .param("amount", "50"))
+                .andReturn().getModelAndView().getModelMap());
+    }
+```
