@@ -213,3 +213,11 @@ public interface BoardService {
 그러니 다음과 같이 수정하겠음   
 
 #### src/test/java 밑의 BoardServiceTests 클래스의 일부
+```java
+    @Test
+    public void testGetList() {
+
+        // service.getList().forEach(board -> log.info(board));
+        service.getList(new Criteria(2, 10)).forEach(board -> log.info(board));
+    }
+```
