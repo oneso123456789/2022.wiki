@@ -110,5 +110,46 @@ Model에 담아 보내는 과정이 단순해지는 점도 있음
 com.crow.domain package에 PageDTO 클래스를 설계함
 #### PageDTO 클래스
 ```java
+package com.crow.domain;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class PageDTO {
+
+    private int startPage;
+    private int endPage;
+    private boolean prev, next;
+
+    private int total;
+    private Criteria cri;
+
+    public PageDTO(Criteria cri, int total) {
+
+        this.cri = cri;
+        this.total = total;
+
+        this.endPage = (int) (Math.ceil(cri.getPageNum() / 10.0)) * 10;
+
+        this.startPage = this.endPage - 9;
+
+        int realEnd = (int) (Math.ceil((total * 1.0) / cri.getAmount()));
+
+        if (realEnd < this.endPage) {
+            this.endPage = realEnd;
+        }
+
+        this.prev = this.startPage > 1;
+        
+        this.next = this.endPage < realEnd;
+    }
+}
 
 ```
+
+
+
+PageDTO는 생성자를 정의하고 Criteria와 전체 데이터 수(total)를 파라미터로 지정함
+
