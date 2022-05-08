@@ -11,6 +11,6 @@
 
       * ### [13.MyBatis와 스프링에서 페이징 처리](https://github.com/oneso123456789/2022/wiki/Chapter-13-MyBatis%EC%99%80-%EC%8A%A4%ED%94%84%EB%A7%81%EC%97%90%EC%84%9C-%ED%8E%98%EC%9D%B4%EC%A7%95-%EC%B2%98%EB%A6%AC)
 
-      * ### [14.페이징 화면 처리]()
+      * ### [14.페이징 화면 처리](https://github.com/oneso123456789/2022/wiki/Chapter-14-%ED%8E%98%EC%9D%B4%EC%A7%95-%ED%99%94%EB%A9%B4-%EC%B2%98%EB%A6%AC)
 
 
