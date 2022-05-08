@@ -80,5 +80,14 @@ if(realEnd < this.endPage){
 먼저 전체 데이터 수(total)를 이용해서 진짜 끝 페이지(realEnd)가 몇 번까지 되는지를 계산   
 만일 진짜 끝 페이지(realEnd)가 구해둔 끝 번호(endPage)보다 작다면 끝 번호는   
 작은값이 되어야함   
+<br>
 
 **이전(prev)과 다음(next)**
+이전(prev)과 다음은 아주 간단히 구할 수 있음   
+
+이전(prev)의 경우는 시작번호(startPage)가 1보다 큰 경우라면 존재하게 됨
+
+#### 이전(prev)계산
+```java
+this.prev = this.startPage > 1;
+```
