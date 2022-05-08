@@ -221,3 +221,28 @@ public interface BoardService {
         service.getList(new Criteria(2, 10)).forEach(board -> log.info(board));
     }
 ```
+<br><br>
+
+### 13.2.2 BoardController 수정
+기존 BoardController의 list()는 아무런 파라미터가 없이 처리되었기 때문에   
+pageNum과 amount를 처리하기 위해서 아래와 같이 수정함   
+
+#### BoardController 클래스의 일부
+```java
+    /*
+     * @GetMapping("/list") 
+     * public void list(Model model) {
+     * 
+     * log.info("controller list"); 
+     * model.addAttribute("list", service.getList());
+     * 
+     * }
+     */
+
+    @GetMapping("/list")
+    public void list(Criteria cri, Model model) {
+
+        log.info("list: " + cri);
+        model.addAttribute("list", service.getList(cri));
+    }
+```
