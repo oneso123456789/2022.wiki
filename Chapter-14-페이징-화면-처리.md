@@ -187,30 +187,25 @@ SBAdmin2는 부트 스트랩 기반으로 구성되어 있기 때문에
 
 #### views/board/list.jsp의 일부
 ```jsp
-				<div class='pull-right'>
-					<ul class='pagination'>
-						<c:if test="${pageMaker.prev}">
-                            <li class="paginate_button previous">
-                            <a href="${pageMaker.startPage -1}">Previous</a>
-                            </li>
-						</c:if>
-						
-						<c:forEach var="num" begin="${pageMaker.startPage}"
-						  end="${pageMaker.endPage}">
-						  <li class="paginate_button  ${pageMaker.cri.pageNum == num ? "active":""} ">
-						      <a href="${num}">${num}</a>
-						  </li>
-						</c:forEach>
-						
-						<c:if test="${pageMaker.next}">
-						  <li class="paginate_button next">
-						      <a href="${pageMaker.endPage +1 }">Next</a>
-						  </li>
-						</c:if>
-					</ul>
-				</div>
-				<!-- end Pagination -->
-            </div>
+<div class='pull-right'>
+<ul class="pagination">
+
+	   <c:if test="${pageMaker.prev}">
+              <li class="paginate_button previous"><a href="#">Previous</a>
+              </li>
+            </c:if>
+
+            <c:forEach var="num" begin="${pageMaker.startPage}"
+              end="${pageMaker.endPage}">
+              <li class="paginate_button"><a href="#">${num}</a></li>
+            </c:forEach>
+
+            <c:if test="${pageMaker.next}">
+              <li class="paginate_button next"><a href="#">Next</a></li>
+            </c:if> 
+</ul>
+</div>
+<!--  end Pagination -->
 ```
 
 Modal창의 아래쪽에 별도의 `<div class='row'>`를 구성하고 페이지 번호들을 출력함
@@ -230,8 +225,89 @@ pageMaker라는 이름으로 전달된 PageDTO를 이용해서 화면에 페이�
 우선 페이지와 관련된 `<a>`태그의 href 속성값으로 페이지 번호를 가지도록 수정함   
 
 번호 출력부분은 <c:out>을 이용해서 출력하는 것이 좋지만 예제에선 가독성문제로   
-일반 EL을 이용했음
+일반 EL을 이용했음   
 
+#### list.jsp 일부 수정
+```jsp
+<c:if test="${pageMaker.prev}">
+                            <li class="paginate_button previous">
+                            <a href="${pageMaker.startPage -1}">Previous</a>
+                            </li>
+						</c:if>
+						
+						<c:forEach var="num" begin="${pageMaker.startPage}"
+						  end="${pageMaker.endPage}">
+						  <li class="paginate_button  ${pageMaker.cri.pageNum == num ? "active":""} ">
+						      <a href="${num}">${num}</a>
+						  </li>
+						</c:forEach>
+						
+						<c:if test="${pageMaker.next}">
+						  <li class="paginate_button next">
+						      <a href="${pageMaker.endPage +1 }">Next</a>
+						  </li>
+						</c:if>
+```
+
+이제 화면에서는 `<a>`태그는 href 속성값으로 단순히 번호만을 가지게 변경됨   
+이 상태에서 페이지 번호를 클릭하면 해당 URL이 존재하지 않기 때문에 문제가 생기게 됨     
+<br>
+
+`<a>`태그가 원래의 동작을 못하도록 JavaScript 처리를해주고   
+실제 페이지를 클릭하면 동작하는 부분은 별도의 `<form>` 태그를 이용해서 처리하도록함   
+(여기서도 `<c:out>`을 사용하는게 더 좋은 방법이지만 간단히 사용하기 위해서 EL로 처리함)
+
+이정도라면 `<c:out>` 처리 방식을 한번 찾아서 해보라는 뜻으로 보임   
+
+#### list.jsp의 일부
+```jsp
+            <form id='actionForm' action="/board/list" method='get'>
+                <input type='hidden' name='pageNum' value='${pageMaker.cri.pageNum}'>
+                <input type='hidden' name='amount' value='${pageMaker.cri.amount}'>
+            </form>
+```
+이 부분을 처리하다가 구문오류 발생함 5월 12일자 디버그 일지 참고   
+
+기존에 동작하던 JavaScript부분은 아래와 같이 기존의 코드에 페이지 번호를 클릭하면   
+처리하는 부분을 추가해줌
+#### list.jsp의 일부
+```jsp
+				$("#regBtn").on("click", function() {
+
+					self.location = "/board/register";
+
+				});
+
+				var actionForm = $("#actionForm");
+
+				$(".paginate_button a").on("click", function(e){
+
+				    e.preventDefault();
+
+				    console.log('click');
+				    
+
+				    actionForm.find("input[name='pageNum']")
+				             .val($(this).attr("href"));
+				    actionForm.submit();
+					
+				});
+
+			});
+```
+`var actionForm = $("#actionForm");`부터 추가한 코드임   
+
+list.jsp에서는 `<form>`태그를 추가해서 URL의 이동을 처리하도록 변경함   
+JavaScript에서는 `<a>`태그를 클릭해도 페이지 이동이 없도록 `preventDefault()`처리를 하고,   
+`<form>` 태그 내 pageNum 값은 href 속성값으로 변경함   
+
+이 처리를 하고나면 화면에서 페이지 번호를 클릭했을때 `<form>`태그 내의 페이지 번호가 바뀌는것을 확인가능   
+
+그리고 마지막으로 actionForm 자체를 submit()시켜주면됨   
+
+브라우저에서 확인하면 제대로 이동이 가능해짐   
+
+c:out형식으로 구현하는걸 해봐야겠음
 <br><br>
 
 2022-05-12 14.4 조회페이지로 이동 전까지 함
