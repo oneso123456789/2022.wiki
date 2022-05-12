@@ -152,4 +152,40 @@ public class PageDTO {
 
 
 PageDTO는 생성자를 정의하고 Criteria와 전체 데이터 수(total)를 파라미터로 지정함
+Criteria 안에는 페이지에서 보여주는 데이터 수(amount)와 현재 페이지 번호(pageNum)를 가지고 있음   
+이를 이용해 필요한 모든 내용을 계산할 수 있음   
+<br>
 
+BoardController에서는 PageDTO를 다음과 같이 사용할 수 있도록 Model에 담아서 화면에 전달해 줄 필요가 있음   
+
+따라서 GET list()메서드를 다음과 같이 수정함
+
+#### BoardController클래스의 list()
+```java
+    @GetMapping("/list")
+    public void list(Criteria cri, Model model) {
+
+        log.info("list: " + cri);
+        model.addAttribute("list", service.getList(cri));
+        model.addAttribute("pageMaker", new PageDTO(cri, 123));
+    }
+```
+코드를 보자면 list()는 `pageMaker`라는 이름으로 PageDTO 클래스에서 객체를 만들어서 Model에 담아줌   
+PageDTO를 구성하기 위해서는 전체 데이터 수가 필요한데,   
+아직 그 처리가 이루어지지 않았으므로 임의의 값으로 123을 지정했음   
+<br><br>
+
+## 14.3 JSP에서 페이지 번호 출력
+JSP에서 페이지 번호를 출력하는 부분은 JSTL을 이용해서 처리 할 수 있음
+   
+SBAdmin2는 부트 스트랩 기반으로 구성되어 있기 때문에   
+`https://v4-alpha.getbootstrap.com/components/pagination`와 같이 부트 스트랩 관련   
+링크들에 필요한 예제들이 존재함   
+
+예제는 SBAdmin2의 pages 폴더에 있는 tables.html 페이지의 페이지 처리를 이용해서 구성   
+기존의 `<table>`태그가 끝나는 직후에 페이지 처리를 추가함   
+
+#### views/board/list.jsp의 일부
+```jsp
+
+```
