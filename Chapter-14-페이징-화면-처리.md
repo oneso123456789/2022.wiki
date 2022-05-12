@@ -187,7 +187,39 @@ SBAdmin2는 부트 스트랩 기반으로 구성되어 있기 때문에
 
 #### views/board/list.jsp의 일부
 ```jsp
-
+				<div class='pull-right'>
+					<ul class='pagination'>
+						<c:if test="${pageMaker.prev}">
+                            <li class="paginate_button previous">
+                            <a href="${pageMaker.startPage -1}">Previous</a>
+                            </li>
+						</c:if>
+						
+						<c:forEach var="num" begin="${pageMaker.startPage}"
+						  end="${pageMaker.endPage}">
+						  <li class="paginate_button  ${pageMaker.cri.pageNum == num ? "active":""} ">
+						      <a href="${num}">${num}</a>
+						  </li>
+						</c:forEach>
+						
+						<c:if test="${pageMaker.next}">
+						  <li class="paginate_button next">
+						      <a href="${pageMaker.endPage +1 }">Next</a>
+						  </li>
+						</c:if>
+					</ul>
+				</div>
+				<!-- end Pagination -->
+            </div>
 ```
 
+Modal창의 아래쪽에 별도의 `<div class='row'>`를 구성하고 페이지 번호들을 출력함
+pageMaker라는 이름으로 전달된 PageDTO를 이용해서 화면에 페이지 번호들을 출력해줌   
+
+예를 들어, 현재 total은 123이라는 숫자로 지정되어 있으므로 5페이지를 조회하면 next값은 true가 되어야함   
+
 ### 14.3.1 페이지 번호 이벤트 처리
+
+<br><br>
+
+202205-12 14.4 조회페이지로 이동 전까지 함
