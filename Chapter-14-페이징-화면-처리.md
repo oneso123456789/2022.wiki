@@ -361,6 +361,18 @@ action 값을 조정해서 처리할 수 있음
 
 화면에서는 조회 페이지로 가는 링크 대신에 단순히 번호만이 출력됨   
 (마우스를 올려보면 아래쪽에서 확인이 가능함)   
+<br><br>
 
+실제 클릭은 JavaScript를 통해서 게시물의 제목을 클릭했을 때 이동하도록 이벤트 처리를   
+새로 작성해줌
+#### list.jsp 게시물 조회를 위한 이벤트 처리 구가
+```jsp
+$(".move").on("click", function(e) {
 
-
+			        e.preventDefault();
+			        actionForm.append("<input type='hidden' name='bno'  value='"
+					         + $(this).attr("href")+"'>");
+					actionForm.attr("action","/board/get");
+					actionForm.submit();
+			    });
+```
