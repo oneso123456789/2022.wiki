@@ -399,4 +399,24 @@ BoardController의 get() 메서드는 원래는 게시물의 번호만 받도록
         model.addAttribute("board", service.get(bno));
     }
 ```
+<br>
+
+@ModelAttribute는 자동으로 Model에 데이터를 지정한 이름으로 담아줌   
+물론 @ModelAttribute를 사용하지 않아도 Controller에서 화면으로 파라미터가 된 객체는 전달됨,   
+하지만 좀 더 명시적으로 이름을 지정하기 위해서 사용해줌   
+
+기존 get.jsp에서는 버튼을 클릭하면 <form> 태그를 이용하는 방식이었으므로    
+필요한 데이터를 추가해서 이동하도록 수정함   
+
+#### views/board/get.jsp의 일부
+```jsp
+				<form id='operForm' action="/board/modify" method="get">
+					<input type='hidden' id='bno' name='bno'
+						value='<c:out value="${board.bno }"/>'> 
+						<input type='hidden' name='pageNum'
+						value='<c:out value="${cri.pageNum}"/>'> 
+						<input type='hidden' name='amount'
+						 value='<c:out value="${cri.amount}"/>'>
+				</form>
+```
 
