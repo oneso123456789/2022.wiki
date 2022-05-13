@@ -392,6 +392,11 @@ BoardController의 get() 메서드는 원래는 게시물의 번호만 받도록
 
 #### BoardController 클래스의 일부
 ```spring
+    @GetMapping({ "/get", "/modify" })
+    public void get(@RequestParam("bno") Long bno, @ModelAttribute("cri") Criteria cri, Model model) {
 
+        log.info("BoardController /get or modify");
+        model.addAttribute("board", service.get(bno));
+    }
 ```
 
