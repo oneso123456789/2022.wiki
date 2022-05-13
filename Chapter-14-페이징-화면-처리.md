@@ -391,7 +391,7 @@ BoardController의 get() 메서드는 원래는 게시물의 번호만 받도록
 추가적인 파라미터가 붙으면서 Criteria를 파라미터로 추가해서 받고 전달함   
 
 #### BoardController 클래스의 일부
-```spring
+```java
     @GetMapping({ "/get", "/modify" })
     public void get(@RequestParam("bno") Long bno, @ModelAttribute("cri") Criteria cri, Model model) {
 
