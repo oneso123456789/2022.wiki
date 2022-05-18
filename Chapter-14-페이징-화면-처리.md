@@ -550,3 +550,9 @@ RedirectAttribute(rttr)역시 URL 뒤에 원래의 페이지로 이동하기 위
 	});
 </script>
 ```
+만일 사용자가 List버튼을 클릭한다면 `<form>` 태그에서 필요한부분만 잠시 복사(clone)해두고,   
+`<form>`태그 내의 모든 내용은 지워버림(empty)   
+이후에 다시 필요한 태그들만 추가해서 `/board/list`를 호출하는 형태임   
+<br><br>
+
+## 14.6 MyBatis에서 전체 데이터의 개수 처리
