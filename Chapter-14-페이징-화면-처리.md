@@ -482,4 +482,71 @@ POST 방식으로 진행하는 수정과 삭제 처리는 BoardController에서 
         return "redirect:/board/list";
     }
 ```
-메서드의 파라미터에는 Criteria가 추가된 형태로 변경, RedirectAttribute(rttr)역시
+메서드의 파라미터에는 Criteria가 추가된 형태로 변경,   
+RedirectAttribute(rttr)역시 URL 뒤에 원래의 페이지로 이동하기 위해서 pageNum과 amount 값을 가지고 이동하게 수정함   
+
+삭제처리 역시 동일하게 Criteria를 받아드리는 방식으로 수정함
+#### BoardController의 remove()
+```java
+    @PostMapping("/remove")
+    public String remove(@RequestParam("bno") Long bno, @ModelAttribute("cri") Criteria cri, RedirectAttributes rttr) {
+
+        log.info("BoardController: remove..." + bno);
+
+        if (service.remove(bno)) {
+            rttr.addFlashAttribute("reult", "success");
+        }
+
+        rttr.addAttribute("pageNum", cri.getPageNum());
+        rttr.addAttribute("amount", cri.getAmount());
+        
+        return "redirect:/board/list";
+    }
+```
+
+위와 같은 방식을 이용하면 수정/삭제 후 기존 사용자가 보던 페이지로 이동하는 것을 볼 수 있음   
+
+수정과 달리 삭제는 처리 후 1페이지로 이동해도 무방하지만,   
+이왕이면 사용자들에게 자신이 보던 정보를 이어서 볼 수 있게 조치해줌   
+<br>
+
+### 14.5.2 수정/삭제 페이지에서 목록 페이지 이동
+페이지 이동의 마지막은 수정/삭제를 취소하고 다시 목록 페이지로 이동하는것임   
+목록 페이지는 오직 pageNum과 amount만을 사용하므로 `<form>`태그의 다른 내용들은   
+삭제하고 필요한 내용만을 다시 추가하는 형태로 구현   
+
+#### modify.jsp의 JavaScript 부분
+```javaScript
+<script type="text/javascript">
+	$(document).ready(function() {
+
+		var formObj = $("form");
+
+		$('button').on("click", function(e) {
+
+			e.preventDefault();
+
+			var operation = $(this).data("oper");
+
+			console.log(operation);
+
+			if (operation === 'remove') {
+				formObj.attr("action", "/board/remove");
+			} else if (operation === 'list') {
+				// move list
+				formObj.attr("action", "/board/list").attr("method", "get");
+			    var pageNumTag = $("input[name='pageNum']").clone();
+			    var amountTag = $("input[name='amount']").clone();
+
+				
+				formObj.empty();
+				formObj.append(pageNumTag);
+				formObj.append(amountTag);
+			}
+
+			formObj.submit();
+
+		});
+	});
+</script>
+```
