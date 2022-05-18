@@ -75,3 +75,21 @@ where rn > 10;
 **많기 때문에 결과에 많은 양의 데이터를 가져옴**    
 
 AND와 OR이 섞여있는 SQL문을 작성할 때에는 우선 순위 연산자인 `()`를 이용해서 OR 조건들을 처리해야함   
+<br>
+
+아래와 같은 sql문 실행시 10개의 결과만 보여줌
+``` sql
+select 
+* 
+from
+    (
+        select  /*+Index_desc(tbl_board pk_board)  */
+            rownum rn , bno, title, content, writer, regdate, updatedate
+        from 
+            tbl_board
+        where
+         (title like '%test%' or content like '%새로%')
+        and rownum <= 20
+    )
+where rn > 10;
+```
