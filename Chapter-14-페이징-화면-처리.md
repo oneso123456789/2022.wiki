@@ -1,5 +1,5 @@
 # Feedback
-
+게시글 삭제시 아무런 알림 없이 바로 list로 돌아가버림 모달창이라도 하나 띄우는게 좋을꺼 같음   
 <br><br>
 
 # Chapter 14 페이징 화면 처리
@@ -556,3 +556,60 @@ RedirectAttribute(rttr)역시 URL 뒤에 원래의 페이지로 이동하기 위
 <br><br>
 
 ## 14.6 MyBatis에서 전체 데이터의 개수 처리
+페이지 이동의 모든 작업에서 정상적으로 이루어지는걸 확인했다면 최종적으로는 DB에 있는 실제 게시물의 수(total)를    
+구해서 PageDTO를 구성할 때 전달해 주어야함   
+
+전체 개수를 구하는 SQL은 어렵거나 복잡하지 않기 때문에 어노테이션으로 처리해도 무방함,   
+하지만 일관성 있게 BoardMapper 인터페이스에 getTotalCount()메서드를 정의하고   
+XML을 이용해서 SQL을 처리함
+
+#### BoardMapper 인터페이스
+```java
+package com.crow.mapper;
+
+import java.util.List;
+
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Select;
+
+import com.crow.domain.BoardVO;
+import com.crow.domain.Criteria;
+
+public interface BoardMapper {
+
+    ...생략...
+    
+    public int getTotalCount(Criteria cri);
+}
+```
+사실 getTotalCount()는 Criteria 파라미터를 전달받지 않도록 설계해도 문제가 없음,   
+하지만 게시글의 목록과 전체 테이터 수를 구하는 작업은 일관성 있게 Criteria를 파라미터로 전달 받는 것이 좋음    
+(검색에서 활용하기 위함)    
+<br>
+
+#### BoardMapper.xml
+```sql
+    <select id="getTotalCount" resultType="int">
+        select count(*) from tbl_board where bno > 0
+    </select>
+```
+
+BoardService와 BoardServiceImpl에서는 별도의 메서드를 작성해서 BoardMapper의 getTotalCount를 호출함   
+#### BoardService 인터페이스의 일부
+```java
+package com.crow.service;
+
+import java.util.List;
+
+import com.crow.domain.BoardVO;
+import com.crow.domain.Criteria;
+
+public interface BoardService {
+
+//    ... 생략 ...
+    
+    public int getTotal(Criteria cri);
+}
+```
+아까도 말했듯이 getTotal메서드에 굳이 Criteria를 파라미터로 전달할 필요는 없음,   
+하지만 목록과 전체 데이터 개수는 항상 같이 동작하는 경우가 많음
