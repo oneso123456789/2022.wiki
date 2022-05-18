@@ -442,4 +442,44 @@ BoardController에서는 get() 메서드에서 `/get`과 `/modify`를 같이 처
 2022-05-13 14.5 수정과 삭제 처리전까지 함
 
 ## 14.5 수정과 삭제 처리
-modify
+modify.jsp에서는 <form> 태그를 이용해서 데이터를 처리함   
+구현 방식은 거의 입력과 비슷함   
+pageNum과 amount 값이 `<form>`태그내에서 같이 전송할 수 있게 수정
+
+#### views/board/modify.jsp의 일부
+```JSP
+<div class="panel-heading">Board Read Page</div>
+			<!-- /.panel-heading -->
+			<div class="panel-body">
+
+				<form role="form" action="/board/modify" method="post">
+                
+                <!-- paging  -->
+                <input type='hidden' name='pageNum' value='<c:out value="${cri.pageNum }"/>'>
+                <input type='hidden' name='amount' value='<c:out value="${cri.amount }"/>'>
+```   
+modifiy.jsp 역시 Criteria를 Model에 사용하기 때문에 위와 같이 태그를 만들어서 `<form>`태그 전송에 포함함   
+<br>
+
+### 14.5.1 수정/삭제 처리 후 이동
+POST 방식으로 진행하는 수정과 삭제 처리는 BoardController에서 각각의 메서드 형태로 구현됨   
+따라서 페이지 관련 파라미터들을 처리하기 위해서 변경해줌
+
+#### BoardController의 modify()
+```java
+    @PostMapping("/modify")
+    public String modify(BoardVO board, @ModelAttribute("cri") Criteria cri, RedirectAttributes rttr) {
+
+        log.info("BoardController modify:" + board);
+
+        if (service.modify(board)) {
+            rttr.addFlashAttribute("result", "success");
+        }
+
+        rttr.addAttribute("pageNum", cri.getPageNum());
+        rttr.addAttribute("amount", cri.getAmount());
+
+        return "redirect:/board/list";
+    }
+```
+메서드의 파라미터에는 Criteria가 추가된 형태로 변경, RedirectAttribute(rttr)역시
