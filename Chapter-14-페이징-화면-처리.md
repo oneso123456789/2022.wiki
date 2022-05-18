@@ -440,3 +440,6 @@ BoardController에서는 get() 메서드에서 `/get`과 `/modify`를 같이 처
 <br><br>
  
 2022-05-13 14.5 수정과 삭제 처리전까지 함
+
+## 14.5 수정과 삭제 처리
+modify
