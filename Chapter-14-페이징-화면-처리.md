@@ -595,6 +595,7 @@ public interface BoardMapper {
 ```
 
 BoardService와 BoardServiceImpl에서는 별도의 메서드를 작성해서 BoardMapper의 getTotalCount를 호출함   
+
 #### BoardService 인터페이스의 일부
 ```java
 package com.crow.service;
@@ -612,4 +613,34 @@ public interface BoardService {
 }
 ```
 아까도 말했듯이 getTotal메서드에 굳이 Criteria를 파라미터로 전달할 필요는 없음,   
-하지만 목록과 전체 데이터 개수는 항상 같이 동작하는 경우가 많음
+하지만 목록과 전체 데이터 개수는 항상 같이 동작하는 경우가 많기 때문에 파라미터를 지정함   
+BoardSerivceImple 클래스는 getTotal() 메서드를 구현함   
+
+
+#### BoardServiceImpl 클래스의 일부
+```java
+    @Override
+    public int getTotal(Criteria cri) {
+        // TODO Auto-generated method stub
+        log.info("get total count");
+        return mapper.getTotalCount(cri);
+    }
+```
+
+BoardController에서는 BoardService 인터페이스를 통해서 getTotal()을 호출하도록 변경함
+#### BoardController 클래스의 일부
+```java
+    @GetMapping("/list")
+    public void list(Criteria cri, Model model) {
+
+        log.info("list: " + cri);
+        model.addAttribute("list", service.getList(cri));
+        //model.addAttribute("pageMaker", new PageDTO(cri, 123));
+        
+        int total = service.getTotal(cri);
+        
+        log.info("total: " + total);
+        
+        model.addAttribute("pageMaker", new PageDTO(cri, total));
+    }
+```
