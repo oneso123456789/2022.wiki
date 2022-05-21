@@ -113,7 +113,7 @@ MyBatis는 기존의 iBatis에서 발전하면서 복잡했던 동적 SQL을 작
 * trim(where,set)
 * foreach
 
-#### if
+#### `<if>`
 if는 test라는 속성과 함께 특정한 조건이 true가 되었을때 포함된 SQL을 사용하고자 할 때 작성함   
 예를들어 , 단일 항목으로 제목(title), 내용(content), 작성자(writer)에 대하서 검색하는 상황이라고 가정하면
 
@@ -137,7 +137,7 @@ if는 test라는 속성과 함께 특정한 조건이 true가 되었을때 포�
 if 안에 들어가는 표현식(experssion)은 **OGNL포현식** 이라는것을 이용함
 <br><br>
 
-#### choose
+#### `<choose>`
 if와 달리 choose는 여러 상황들 중 하나의 상황에서만 동작함   
 Java 언어의 if~else나 JSTL의 <choose>와 유사함   
 ```sql
@@ -161,3 +161,5 @@ Java 언어의 if~else나 JSTL의 <choose>와 유사함
 <br><br>
 
 #### `<trim>, <where>, <set>`
+trim, where, set은 단독으로 사용되지 않고, `<if>,<chose>`와 같은 태그들을 내포하여 SQL들을 연결해 주고,   
+앞 뒤 필요한 구문들(AND, OR, WHERE)등을 추가하거나 생략하는 역할을 해줌   
