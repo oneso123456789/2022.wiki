@@ -97,3 +97,39 @@ where rn > 10;
 <br><br>
 
 ## 15.2 MyBatis의 동적 SQL
+SQL문에서 느끼는 점은 검색 조건이 변하면 SQL의 내용 역시 변하기 때문에 XML이나 어노테이션과 같이    
+고정된 문자열을 작성하는 방식으로는 제대로 처리할 수 없다는 사실임    
+
+다행히 MyBatis는 동적(Dynamic) 태그 기능을 통해서 SQL을 파라미터들의 조건에 맞게 조정할 수 있는 기능을 제공함   
+
+MyBatis의 동적 태그는 약간의 구문을 이용해서 전달되는 파라미터를 가공해서 경우에 따라 다른 SQL을 만들어서 실행 할 수 있음   
+<br><br>
+
+### 15.2.1 MyBatis의 동적 태그들
+MyBatis는 기존의 iBatis에서 발전하면서 복잡했던 동적 SQL을 작성하는 태그들이 많이 정리됨   
+따라서 다음과 같이 몇 가지의 태그들만을 이용함
+* if
+* choose(when,otherwise)
+* trim(where,set)
+* foreach
+
+#### if
+if는 test라는 속성과 함께 특정한 조건이 true가 되었을때 포함된 SQL을 사용하고자 할 때 작성함   
+예를들어 , 단일 항목으로 제목(title), 내용(content), 작성자(writer)에 대하서 검색하는 상황이라고 가정하면
+
+* 검색 조건이 T면 제목(title)이 키워드(keyword)인 항목을 검색
+* 검색 조건이 C면 내용(content)이 키워드(keyword)인 항목을 검색
+* 검색 조간이 W면 작성자(writer)가 키워드(keyword)인 항목을 검색
+
+위와 같은 경우 MyBatis에서는 XML에서 다음과 같이 작성할 수 있음
+```sql
+<if test="type == 'T.toString()">
+            (title like '%'||#{keyword}||'%')
+</if>
+<if test="type == 'C.toString()">
+            (content like '%'||#{keyword}||'%')
+</if>
+<if test="type == 'W.toString()">
+            (writer like '%'||#{keyword}||'%')
+</if>
+```
