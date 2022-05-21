@@ -152,8 +152,9 @@ Java 언어의 if~else나 JSTL의 <choose>와 유사함
                 (writer like '%'||#{keyword}||'%')
             </when>
             <otherwise>
-                (title like '%'||#{keyword}|| '%' OR content like
-                '%'||#{keyword}||'%')
+                (title like '%'||#{keyword}|| '%' OR content like '%'||#{keyword}||'%')
             </otherwise>
         </choose>
 ```
+
+<otherwise>는 위의 모든 조건이 충족되지 않을 경우에 사용함   
