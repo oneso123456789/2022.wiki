@@ -133,3 +133,5 @@ if는 test라는 속성과 함께 특정한 조건이 true가 되었을때 포�
             (writer like '%'||#{keyword}||'%')
 </if>
 ```
+
+if 안에 들어가는 표현식(experssion)은 **OGNL포현식** 이라는것을 이용함
