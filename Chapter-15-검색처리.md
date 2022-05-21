@@ -210,4 +210,14 @@ bno가 null인 경우 `select * from tbl_board WHERE rownum = 1 `
 `<foreach>`는 List, 배열 , 맵 등을 이용해서 루프를 처리할 수 있음   
 주로 IN 조건에서 많이 사용하지만, 경우에 따라서는 복잡한 WHERE 조건을 만들때에도 사용할 수 있음   
 
-예를들어서, 제목(T)은 TTTT로 내용은(C)
+예를들어서, 제목(T)은 TTTT로 내용(C)은 CCCC라는 값을 이용한다면 Map형태로 작서이 가능함
+```java
+Map<String, String> map = new HashMap<>();
+map.put("T", "TTTT");
+map.put("C", "CCCC");
+```
+
+작성된 Map을 파라미터로 전달하고, foreach를 이용하면 다음과 같은 형식이 가능함
+```sql
+
+```
