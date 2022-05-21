@@ -163,3 +163,25 @@ Java 언어의 if~else나 JSTL의 <choose>와 유사함
 #### `<trim>, <where>, <set>`
 trim, where, set은 단독으로 사용되지 않고, `<if>,<chose>`와 같은 태그들을 내포하여 SQL들을 연결해 주고,   
 앞 뒤 필요한 구문들(AND, OR, WHERE)등을 추가하거나 생략하는 역할을 해줌   
+
+SQL을 작성하다 보면 상황에 따라서 WHERE나 AND, OR등이 문제가 되는 상황이 발생할 수도 있음   
+예를 들어, `WHERE ROWNUM <=20`은 문제가 없지만 검색 조건이 들어가면 문제가 될 수 있음   
+p331 그림참고
+<br>
+
+위의 그림과 같이 만일 검색 조건이 없다면 AND라는 키워드가 들어갈 필요가 없지만,   
+검색 조건이 추가되면 AND가 필요한 상황이 됨   
+where, trim, set은 이러한 상황에서 필요한 키워드를 붙이거나 빼는 상황에서 사용함   
+   
+`<where>`의 경우 태그 안쪽에서 SQL이 생성될 때는 WHERE 구문이 붙고, 그렇지 않는 경우에는 생성되지 않음
+```sql
+        select * from tbl_board
+            <where>
+                <if test="bno != null">
+                    bno = #{bno}
+                </if>
+            </where>
+
+```
+위와 같은 경우는 bno 값이 null이 아니라면 `select * from tbl_board WHERE bno = xx`라는구문이   
+bno 값이 null이라면 `select - from tbl_board`라는 구문이 실행됨   
