@@ -219,5 +219,34 @@ map.put("C", "CCCC");
 
 작성된 Map을 파라미터로 전달하고, foreach를 이용하면 다음과 같은 형식이 가능함
 ```sql
+        select * from tbl_board
+        <trim prefix="where (" suffix=")" prefixOverrides="OR">
+            <foreach item="val" index="key" collection="map">
 
+                <trim prefix="OR">
+                    <if test="key == 'C'.toString()">
+                        content = #{val}
+                    </if>
+                    <if test="key == 'T'.toString()">
+                        title = #{val}
+                    </if>
+                    <if test="key == 'W'.toString()">
+                        writer = #{val}
+                    </if>
+                </trim>
+            </foreach>
+        </trim>
 ```
+
+foreach를 배열이나 List로 이용하는 경우에는 item 속성만을 이용하면 되고,   
+Map의 형태로 key와 value를 이용해야 할 때는 index와 item 속성을 둘 다 이용함   
+전달된 값에 따라서 다음과 같이 처리됨
+```sql
+select * fron tbl_board
+    where ( content = ?
+      OR title = ? )
+
+INFO: jdbc.sqlonly - select * from tbl_board where ( content = 'CCCC' OR title = 'TTTT' )
+```
+
+$$ 15.3 검색 조건 처리를 위한 Criteria의 변화
