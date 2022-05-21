@@ -173,6 +173,7 @@ p331 그림참고
 검색 조건이 추가되면 AND가 필요한 상황이 됨   
 where, trim, set은 이러한 상황에서 필요한 키워드를 붙이거나 빼는 상황에서 사용함   
    
+##### `<where>`
 `<where>`의 경우 태그 안쪽에서 SQL이 생성될 때는 WHERE 구문이 붙고, 그렇지 않는 경우에는 생성되지 않음
 ```sql
         select * from tbl_board
@@ -184,4 +185,11 @@ where, trim, set은 이러한 상황에서 필요한 키워드를 붙이거나 �
 
 ```
 위와 같은 경우는 bno 값이 null이 아니라면 `select * from tbl_board WHERE bno = xx`라는구문이   
-bno 값이 null이라면 `select - from tbl_board`라는 구문이 실행됨   
+bno 값이 null이라면 `select * from tbl_board`라는 구문이 실행됨  
+
+##### `<trim>`
+`<trim>`은 태그의 내용을 앞의 내용과 관련되어 원하는 접두/접미를 처리할수 있음
+
+```sql
+
+```
