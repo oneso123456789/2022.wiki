@@ -94,3 +94,6 @@ from
 where rn > 10;
 ```
 2022-05-18 오후 6시548분 15.2 myBatis의 동적 SQL전까지함
+<br><br>
+
+## 15.2 MyBatis의 동적 SQL
