@@ -135,3 +135,9 @@ if는 test라는 속성과 함께 특정한 조건이 true가 되었을때 포�
 ```
 
 if 안에 들어가는 표현식(experssion)은 **OGNL포현식** 이라는것을 이용함
+<br><br>
+
+#### choose
+if와 달리 choose는 여러 상황들 중 하나의 상황에서만 동작함   
+Java 언어의 if~else나 JSTL의 <choose>와 유사함   
+
