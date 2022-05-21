@@ -191,5 +191,23 @@ bno 값이 null이라면 `select * from tbl_board`라는 구문이 실행됨
 `<trim>`은 태그의 내용을 앞의 내용과 관련되어 원하는 접두/접미를 처리할수 있음
 
 ```sql
-
+        select * from tbl_board
+            <where>
+                <if test="bno != null">
+                    bno = #{bno}
+                </if>
+                <trim prefixOverrides="and">
+                    rownum = 1
+                </trim>
+            </where>
 ```
+trim은 prefix, suffix, prefixOverrides, suffixOverrides 속성을 지정가능   
+bno 값이 존재하는 경우`select * from tbl_board WHERE bno = 33 and rownum=1`
+bno가 null인 경우 `select * from tbl_board WHERE rownum = 1 `
+<br>
+
+##### `<foreach>`
+`<foreach>`는 List, 배열 , 맵 등을 이용해서 루프를 처리할 수 있음   
+주로 IN 조건에서 많이 사용하지만, 경우에 따라서는 복잡한 WHERE 조건을 만들때에도 사용할 수 있음   
+
+예를들어서, 제목(T)은 TTTT로 내용은(C)
