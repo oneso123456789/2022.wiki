@@ -489,3 +489,34 @@ Chome 브라우저는 한글로 검색하는 경우에 주소창에는 한글이
 1) 3페이지를 보다가 검색하면 3페이지로 이동하는 문제,
 2) 검색후 페이지를 이동하면 검색 조건이 사라지는 문제,
 3) 검색 후 화면에서는 어떤 검색 조건과 키워드를 이용했는지 알 수 없는 문제
+
+#### 검색 버튼의 이벤트 처리
+여러 문제들 중에서 검색 버튼을 클릭하면 검색은 1페이지를 하도록 수정하고,   
+화면에 검색 조건과 키워드가 보이게 하는 작업을 우선 진행   
+
+**list.jsp의 검색 버튼의 이벤트 처리**   
+```jsp
+						var searchForm = $("#searchForm");
+
+						$("searchForm button").on(
+								"click",
+								function(e) {
+
+									if (!searchForm.find("option:selected")
+											.val()) {
+										alert("키워드를 입력하세요");
+										return false;
+									}
+
+									if (!searchForm.find(
+											"input[name='keyword']").val()) {
+										alert("키워드를 입력하세요");
+										return false;
+									}
+
+									searchForm.find("input[name='pageNum']").val("1");
+									e.preventDefault();
+
+									searchForm.submit();
+								});
+```
