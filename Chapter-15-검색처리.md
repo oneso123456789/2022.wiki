@@ -498,13 +498,13 @@ Chome 브라우저는 한글로 검색하는 경우에 주소창에는 한글이
 ```jsp
 						var searchForm = $("#searchForm");
 
-						$("searchForm button").on(
+						$("#searchForm button").on(
 								"click",
 								function(e) {
 
 									if (!searchForm.find("option:selected")
 											.val()) {
-										alert("키워드를 입력하세요");
+										alert("검색종류를 입력하세요");
 										return false;
 									}
 
@@ -514,7 +514,8 @@ Chome 브라우저는 한글로 검색하는 경우에 주소창에는 한글이
 										return false;
 									}
 
-									searchForm.find("input[name='pageNum']").val("1");
+									searchForm.find("input[name='pageNum']")
+											.val("1");
 									e.preventDefault();
 
 									searchForm.submit();
