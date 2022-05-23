@@ -344,4 +344,23 @@ BoardMapper.xml은 기존의 getListWithPaging()을 수정해서 동적 SQL을 �
 검색 조건이 3가지 이므로 총 6가지의 조합이 가능하지만,   
 각 문자열을 이용해서 검색 조건을 결합하는 형태로 하면 3개의 동적 SQL구문만으로도 처리를 할 수 있음   
 
-<foreach>를 이용해서 검색 조건들을 처리하는데 typeArr이라는 속성을 이용함   
+`<foreach>`를 이용해서 검색 조건들을 처리하는데 typeArr이라는 속성을 이용함   
+**MyBatis는 원하는 속성을 찾을 때 getTypeArr()과 같이 이름에 기반을 두어서 검색함**   
+그러므로 Criteria에서 만들어둔 getTypeArr() 결과인 문자열의 배열이 `<foreach>`의 대상이됨    
+**(MyBatis는 엄격하게 Java Beans의 규칙을 따르지 않고, get/set 메서드만을 활용하는 방식임)**   
+
+`<choose>`안쪽의 동적 SQL은 `OR title ... OR content ... OR writer ...`와 같은 구문을 만들어내게됨   
+따라서 바깥쪽에서는 `<trim>`을 이용해서 맨 앞에서 생성되는 OR을 없애줌
+
+위의 동적 SQL은 상황에 따라서 다음과 같은 SQL을 생성함
+```java
+Criteria cri = new Criteria();
+        cri.setKeyword("곰곰");
+        cri.setType("TCW");
+```
+```sql
+INFO : jdbc.sqltiming - select bno, title, content, writer, regdate, updatedate from ( select /*+INDEX_DESC(tbl_board 
+pk_board) */ rownum rn, bno, title, content, writer, regdate, updatedate from tbl_board where 
+( title like '%'||'곰곰'||'%' OR content like '%'||'곰곰'||'%' OR writer like '%'||'곰곰'||'%' ) 
+AND rownum <= 1 * 10 ) where rn > (1 -1) * 10 
+```
