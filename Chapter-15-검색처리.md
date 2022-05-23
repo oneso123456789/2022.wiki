@@ -394,6 +394,7 @@ testSearch()는 Criteria 객체의 type과 keyword를 넣어서 원하는 SQL이
 만일 동적 SQL을 수정하는 경우에는 매번 목록을 가져오는 SQL과 데이터 개수를 처리하는 SQL 쪽을 같이 수정해야함   
 
 MyBatis는 `<sql>`이라는 태그를 이용해서 SQL의 일부를 별도로 보관하고, 필요한 경우에 include시키는 형태로 사용할 수 있음   
+즉 `<sql>`태그는 id라는 속성을 이용해서 동일한 SQL의 일부를 재사용 할 수 있음   
 #### BoardMapper.xml의 목록과 데이터 개수 처리 `<include>`사용
 ```sql
 <sql id="criteria">
@@ -438,4 +439,41 @@ MyBatis는 `<sql>`이라는 태그를 이용해서 SQL의 일부를 별도로 �
         where rn > (#{pageNum} -1) * #{amount}
         ]]>
     </select>
+```
+<br><br>
+
+## 15.4 하면에서 검색 조건 처리
+화면에서 검색 조건은 다음과 같은 사항들을 주의해서 개발해야함
+* 페이지 번호가 파라미터로 유지되어던 것처럼 검색 조건과 키워드 역시 항상 화면 이동시 같이 전송되어야 함
+* 화면에서 검색 버튼을 클릭하면 새로 검색을 한다는 의미이므로 1페이지로 이동함
+* 한글의 경우 GET 방식으로 이동하는 경우 문제가 생길 수 있으므로 주의해야 함
+
+### 15.4.1 목록 화면에서의 검색 처리
+목록 화면인 list.jsp에서는 검색 조건과 키워드가 들어 갈 수 있게 HTML을 수정해야함   
+views 폴더 내의 list.jsp를 수정해서 페이지 처리 바로 위쪽에 폼을 추가해서 파라미터를 넘겨주는 형태임   
+#### list.jsp에 검색 조건 처리
+```jsp
+</c:forEach>
+				</table>
+				
+				<div class='row'>
+				    <div class="col-lg-12">
+				    
+				    <form id='searchForm' action="/board/list" method='get'>
+				        <select name='type'>
+				            <option value="">--</option>
+				            <option value="T">제목</option>
+				            <option value="C">내용</option>
+				            <option value="W">작성자</option>
+				            <option value="TC">제목내용</option>
+				            <option value="TW">재목작성자</option>
+				            <option value="TWC">제목내용작성자</option>
+				        </select>
+				        <input type='text' name='keyword'>
+				        <input type='hidden' name='pageNum' value='${pageMaker.cri.pageNum}'>
+				        <input type='hidden' name='amount' value='${pageMaker.cri.amount}'>
+				        <button class='btn btn-default'>Search</button>
+				    </form>
+				    </div>
+				</div>
 ```
