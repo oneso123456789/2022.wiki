@@ -494,7 +494,7 @@ Chome 브라우저는 한글로 검색하는 경우에 주소창에는 한글이
 여러 문제들 중에서 검색 버튼을 클릭하면 검색은 1페이지를 하도록 수정하고,   
 화면에 검색 조건과 키워드가 보이게 하는 작업을 우선 진행   
 
-**list.jsp의 검색 버튼의 이벤트 처리**   
+#### list.jsp의 검색 버튼의 이벤트 처리
 ```jsp
 						var searchForm = $("#searchForm");
 
@@ -522,3 +522,54 @@ Chome 브라우저는 한글로 검색하는 경우에 주소창에는 한글이
 								});
 ```
 검색 버튼 이벤트 처리중 오류 발생 디버깅일지 참고 2022-05-23
+
+해당 코드는 브라우저에서 검색 버튼을 클릭하면 <form> 태그의 전송은 막고,   
+페이지 번호는 1이 되도록 처리하고 화면에서 키워드가 없다면 검색하지 않도록 제어함   
+
+검색 후에는 주소창에 검색 조건과 키워드가 같이 GET방식으로 처리되므로   
+이를 이용해서 `<select>, <input>`태그의 내용을 수정해야함   
+#### list.jsp에서 검색조건과 키워드 보여주는 부분
+```jsp
+						<form id='searchForm' action="/board/list" method='get'>
+							<select name='type'>
+								<option value=""
+									<c:out value="${pageMaker.cri.type == null?'selected':''}" />>--</option>
+								<option value="T"
+									<c:out value="${pageMaker.cri.type eq 'T'?'selected':''}" />>제목</option>
+								<option value="C"
+									<c:out value="${pageMaker.cri.type eq 'C'?'selected':''}" />>내용</option>
+								<option value="W"
+									<c:out value="${pageMaker.cri.type eq 'W'?'selected':''}" />>작성자</option>
+								<option value="TC"
+									<c:out value="${pageMaker.cri.type eq 'TC'?'selected':''}" />>제목내용</option>
+								<option value="TW"
+									<c:out value="${pageMaker.cri.type eq 'TW'?'selected':''}" />>재목작성자</option>
+								<option value="TWC"
+									<c:out value="${pageMaker.cri.type eq 'TCW'?'selected':''}" />>제목내용작성자</option>
+							</select> <input type='text' name='keyword'> <input type='hidden'
+								name='pageNum' value='${pageMaker.cri.pageNum}'> <input
+								type='hidden' name='amount' value='${pageMaker.cri.amount}'>
+							<button class='btn btn-default'>Search</button>
+						</form>
+```
+`<select>` 태그의 내부는 삼항 연산자를 이용해서 새당 조건으로 검색되었다면   
+selected라는 문자열을 출력하게 해서 화면에서 선택된 항목으로 보이도록 해줌   
+
+다음으로 페이지 번호를 클리갷서 이동할 때에도 검색 조건과 키워드는 같이 전달되어야 하므로   
+페이지 이동에 사용한 `<form>` 태그를 아래와 같이 수정해줌
+#### list.jsp의 일부
+```jsp
+			<form id='actionForm' action="/board/list" method='get'>
+				<input type='hidden' name='pageNum' value='${pageMaker.cri.pageNum}'>
+				<input type='hidden' name='amount' value='${pageMaker.cri.amount}'>
+				<input type='hidden' name='type' value='${pageMaker.cri.type}'>
+				<input type='hidden' name='keyword' value='${pageMaker.cri.keyword}'>
+			</form>
+```
+
+검색 조건과 키워드에 대한 처리가 되면 검색 후 페이지를 이동해서 동일한 검색 사항들이   
+계속 유지되는 것을 볼 수 있음   
+
+2022-05-23 오후 6시 56분 15.4.2 조회 페이지에서 검색 처리 전까지함
+
+### 15.4.2 조회 페이지에서 검색 처리
