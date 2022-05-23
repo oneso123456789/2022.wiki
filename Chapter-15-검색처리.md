@@ -364,3 +364,25 @@ pk_board) */ rownum rn, bno, title, content, writer, regdate, updatedate from tb
 ( title like '%'||'곰곰'||'%' OR content like '%'||'곰곰'||'%' OR writer like '%'||'곰곰'||'%' ) 
 AND rownum <= 1 * 10 ) where rn > (1 -1) * 10 
 ```
+
+동적 SQL은 경우에 따라서 여러 종류의 SQL이 생성될 수 있으므로 제대로 종작하는지 반드시 여러 번의 확인 과정을 거쳐야함   
+기존에 BoardMapperTests를 만들어 두었으니 이를 이용해서 테스트 코드를 작성하겠음   
+
+####src/test/java BoardMapperTests 클래스의 일부
+```java
+    @Test
+    public void testSearch() {
+        
+        Criteria cri = new Criteria();
+        cri.setKeyword("곰곰");
+        cri.setType("TCW");
+        
+        List<BoardVO> list = mapper.getListWithPaging(cri);
+        
+        list.forEach(board -> log.info(board));
+    }
+```
+testSearch()는 Criteria 객체의 type과 keyword를 넣어서 원하는 SQL이 생성되는지 확인하기 위함임   
+중요한것은 실행 결과가 아니라 실행할 때 만들어지는 SQL임   
+
+내가 작성한 테스트 코드를 기반으로 p337~338의 각 상황에 맞게 SQL이 올바르게 만들어지는지 확인해야함
