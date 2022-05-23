@@ -394,7 +394,48 @@ testSearch()는 Criteria 객체의 type과 keyword를 넣어서 원하는 SQL이
 만일 동적 SQL을 수정하는 경우에는 매번 목록을 가져오는 SQL과 데이터 개수를 처리하는 SQL 쪽을 같이 수정해야함   
 
 MyBatis는 `<sql>`이라는 태그를 이용해서 SQL의 일부를 별도로 보관하고, 필요한 경우에 include시키는 형태로 사용할 수 있음   
-#### BoardMapper.xml의 목록과 데이터 개수 처리
+#### BoardMapper.xml의 목록과 데이터 개수 처리 `<include>`사용
 ```sql
+<sql id="criteria">
+        <trim prefix="(" suffix=") AND " prefixOverrides="OR">
+            <foreach item='type' collection="typeArr">
+                <trim prefix="OR">
+                    <choose>
+                        <when test="type == 'T'.toString()">
+                            title like '%'||#{keyword}||'%'
+                        </when>
+                        <when test="type == 'C'.toString()">
+                            content like '%'||#{keyword}||'%'
+                        </when>
+                        <when test="type == 'W'.toString()">
+                            writer like '%'||#{keyword}||'%'
+                        </when>
+                    </choose>
+                </trim>
+            </foreach>
+        </trim>
+    </sql>
 
+    <select id="getListWithPaging"
+        resultType="com.crow.domain.BoardVO">
+        <![CDATA[
+        select
+            bno, title, content, writer, regdate, updatedate
+        from
+            (
+            select /*+INDEX_DESC(tbl_board pk_board) */
+                rownum rn, bno, title, content, writer, regdate, updatedate
+            from
+                tbl_board
+            where 
+        ]]>
+       
+       <include refid="criteria"></include>
+       
+        <![CDATA[
+            rownum <= #{pageNum} * #{amount}
+            )
+        where rn > (#{pageNum} -1) * #{amount}
+        ]]>
+    </select>
 ```
