@@ -249,4 +249,20 @@ select * fron tbl_board
 INFO: jdbc.sqlonly - select * from tbl_board where ( content = 'CCCC' OR title = 'TTTT' )
 ```
 
-$$ 15.3 검색 조건 처리를 위한 Criteria의 변화
+## 15.3 검색 조건 처리를 위한 Criteria의 변화
+페이징 처리에 사용했던 Criteria의 의도는 단순히 pageNum과 amount라는 파라미터를 수집하기 위해서임   
+페이징 처리에 검색 조건 처리가 들어가면 Criteria역시 변화가 필요함  
+
+검색 조건을 처리하기 위해서는 검색 조건(type)과 검색에 사용하는 키워드가 필요하므로,   
+기존의 Criteria를 확장할 필요가 있음   
+
+확장 방법으로는 상속 방법을 이용하거나 직접 Criteria 클래스를 수정하는 방식을 생각해 볼 수 있음   
+여기선 직접 Criteria클래스를 수정하겠음
+#### Criteria.Class 수정
+```java
+
+```
+
+<br>
+
+### 15.3.1 BoardMapper.xml에서 Criteria 처리
