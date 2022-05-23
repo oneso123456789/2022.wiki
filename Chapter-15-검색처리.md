@@ -260,9 +260,88 @@ INFO: jdbc.sqlonly - select * from tbl_board where ( content = 'CCCC' OR title =
 여기선 직접 Criteria클래스를 수정하겠음
 #### Criteria.Class 수정
 ```java
+package com.crow.domain;
 
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+@Getter
+@Setter
+@ToString
+public class Criteria {
+    private int pageNum;
+    private int amount;
+
+    private String type;
+    private String keyword;
+
+    public Criteria() {
+        this(1, 10);
+    }
+
+    public Criteria(int pageNum, int amount) {
+        this.pageNum = pageNum;
+        this.amount = amount;
+    }
+
+    public String[] getTypeArr() {
+
+        return type == null? new String[] {} : type.split("");
+    }
+
+}
 ```
-
+Criteria 클래스는 type과 keyword라는 변수를 추가함   
+getter/setter는 Lombok을 통해서 생성, getTypeArr는 검색 조건이 각 글자(T,W,C)로 구성되어 있으므로   
+검색 조건을 배열로 만들어서 한 번에 처리하기 위함임   
+getTypeArr()를 이용해서 MyBatis의 동적 태그를 활용할 수 있음   
 <br>
 
 ### 15.3.1 BoardMapper.xml에서 Criteria 처리
+BoardMapper.xml은 기존의 getListWithPaging()을 수정해서 동적 SQL을 처리함   
+#### BoardMapper.xml의 검색 및 페이징 처리
+```sql
+<select id="getListWithPaging"
+        resultType="com.crow.domain.BoardVO">
+        <![CDATA[
+        select
+            bno, title, content, writer, regdate, updatedate
+        from
+            (
+            select /*+INDEX_DESC(tbl_board pk_board) */
+                rownum rn, bno, title, content, writer, regdate, updatedate
+            from
+                tbl_board
+            where 
+        ]]>
+        <trim prefix="(" suffix=") AND " prefixOverrides="OR">
+            <foreach item='type' collection="typeArr">
+                <trim prefix="OR">
+                    <choose>
+                        <when test="type == 'T'.toString">
+                            title like '%'||#{keyword}||'%'
+                        </when>
+                        <when test="type == 'C'.toString">
+                            content like '%'||#{keyword}||'%'
+                        </when>
+                        <when test="type == 'W'.toString">
+                            writer like '%'||#{keyword}||'%'
+                        </when>
+                    </choose>
+                </trim>
+            </foreach>
+        </trim>
+
+        <![CDATA[
+            rownum <= #{pageNum} * #{amount}
+            )
+        where rn > (#{pageNum} -1) * #{amount}
+        ]]>
+    </select>
+```
+
+검색 조건이 3가지 이므로 총 6가지의 조합이 가능하지만,   
+각 문자열을 이용해서 검색 조건을 결합하는 형태로 하면 3개의 동적 SQL구문만으로도 처리를 할 수 있음   
+
+<foreach>를 이용해서 검색 조건들을 처리하는데 typeArr이라는 속성을 이용함   
