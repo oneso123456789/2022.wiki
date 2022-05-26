@@ -654,7 +654,7 @@ type과 keyword 조건을 같이 리다이렉트 시에 포함시켜야함
 modify.jsp에서는 다시 목록으로 이동하는 경우에 필요한 파라미터만 전송하기 위해서`<form>`태그의 모든 내용을   
 지우속 다시 추가하는 방식을 이용했으므로 keyword와 type 역시 추가하도록 JavaScript코드를 수정해야함
 #### modify.jsp의 일부
-```javascript
+```jsp
 <script type="text/javascript">
 	$(document).ready(function() {
 
@@ -692,3 +692,4 @@ modify.jsp에서는 다시 목록으로 이동하는 경우에 필요한 파라�
 	});
 </script>
 ```
+수정/조회 화면에서 어떤 작업을 하던지 다시 목록 페이지로 검색조건이 유지되는지 확인해야함
