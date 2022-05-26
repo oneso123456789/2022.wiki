@@ -697,4 +697,65 @@ modify.jsp에서는 다시 목록으로 이동하는 경우에 필요한 파라�
 
 
 ### UriComponentsBuilder를 이용하는 링크 생성
-웹
+웹페이지에서 매번 파라미터를 유지하는 일이 번거롭고 힘들다면 한 번쯤   
+UriComponentsBuilder라는 클래스를 이용해볼 필요가 있음   
+`org.springframework.web.util.UriComponentsBuilder`는 여러 개의 파라미터들을 연결해서   
+URL의 형태로 만들어주는 기능을 가지고 있음   
+
+URL을 만들어주면 리다이렉트를 하거나, `<form>` 태그를 사용하는 상황을 많이 줄여줄 수 있음   
+검색 조건을 유지하는 com.crow.domain.Criteria 클래스에 링크를 생성하는 기능을 추가해줌
+#### Criteria 클래스의 일부
+```java    public String getListLink() {
+        
+        UriComponentsBuilder builder = UriComponentsBuilder.fromPath("")
+                .queryParam("pageNum", this.pageNum)
+                .queryParam("amount", this.getAmount())
+                .queryParam("type", this.getType())
+                .queryParam("keyword", this.getKeyword());
+                
+        
+        return builder.toUriString();
+    }
+```
+
+UriComponentsBuilder는 queryParam()이라는 메서드를 이용해서 필요한 파라미터들을 손쉽게 추가 할 수 있음   
+
+예를 들어 아래와 같은 조건들로 Criteria가 생성된다고 가정해보겠음
+```
+        Criteria cri = new Criteria();
+
+        cri.setPageNum(3);
+        cri.setAmount(20);
+        cri.setKeyword("새로");
+        cri.setType("TC");
+```
+위와 같은 데이터를 가진 Criteria의 getListLink()의 결과는 `?pageNum=3&amount=20&type=TC&keyword=%EC%83%88%EB%A1%9C`   
+와 같이 GET 방식에 접학합 URL 인코딩된 결과로 만들어짐    
+(가장 편리한 점은 한글 처리에 신경쓰지 않아도 됨)   
+
+또한 getListLink()를 이용하면 BoardController의 modify()와 remove()를 다음과 같이 간단히 정리 가능
+#### com.crow.controller.BoardController의 일부
+```java
+      @PostMapping("/modify") public String modify(BoardVO
+      board, @ModelAttribute("cri") Criteria cri, RedirectAttributes rttr) {
+      
+      log.info("BoardController modify:" + board);
+      
+      if (service.modify(board)) { rttr.addFlashAttribute("result", "success"); }
+      
+      
+      
+      
+      return "redirect:/board/list" + cri.getListLink(); }
+
+
+      @PostMapping("/remove") public String remove(@RequestParam("bno") Long
+      bno, @ModelAttribute("cri") Criteria cri, RedirectAttributes rttr) {
+      
+      log.info("BoardController: remove..." + bno);
+      
+      if (service.remove(bno)) { rttr.addFlashAttribute("reult", "success"); }
+      
+     
+      return "redirect:/board/list" + cri.getListLink(); }
+```
