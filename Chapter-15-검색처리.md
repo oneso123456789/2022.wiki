@@ -134,7 +134,9 @@ if는 test라는 속성과 함께 특정한 조건이 true가 되었을때 포�
 </if>
 ```
 
-if 안에 들어가는 표현식(experssion)은 **OGNL포현식** 이라는것을 이용함
+if 안에 들어가는 표현식(experssion)은 **OGNL포현식** 이라는것을 이용함   
+하지만 이 방식을 사용시 XSS공격 방식에 취약해서 네이버에서 만든 필터인 Lucy필터를 사용하면 방어하기 수월함   
+`https://github.com/naver/lucy-xss-filter`
 <br><br>
 
 #### `<choose>`
