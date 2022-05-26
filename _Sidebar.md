@@ -15,4 +15,6 @@
 
       * ### [15.검색 처리](https://github.com/oneso123456789/2022/wiki/Chapter-15-%EA%B2%80%EC%83%89%EC%B2%98%EB%A6%AC)
 
+   * ## Part 4
+      * ### [16.REST 방식으로 전환](https://github.com/oneso123456789/2022/wiki/Chapter-16-REST-%EB%B0%A9%EC%8B%9D%EC%9C%BC%EB%A1%9C-%EC%A0%84%ED%99%98)
 
