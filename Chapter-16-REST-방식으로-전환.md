@@ -52,7 +52,7 @@ REST : `Representational State Transfer`의 약어로 하나의 URI는 하나의
 Spring은 @RequestMapping이나 @ResponseBody와 같이 REST 방식의 데이터 처리를 위한   
 여러 종류의 어노테이션과 기능이 존재함
 
-REST와 관련해서 알아두어야 하는 어노테이션들은 다음과 같음
+#### REST와 관련해서 알아두어야 하는 어노테이션
 * @RestController : Controller 가 REST 방식을 처리하기 위한 것임을 명시함
 * @ResponseBody : 일반적인 JSP와 같은 뷰로 전달되는 게 아니라 데이터 자체를 전달하기 위한 용도
 * @PathVariable : URL 경로의 있는 값을 파라미터로 추출하려고 할 때 사용
