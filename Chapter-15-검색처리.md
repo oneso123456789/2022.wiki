@@ -591,3 +591,104 @@ selected라는 문자열을 출력하게 해서 화면에서 선택된 항목으
 						type='hidden' name='type' value='<c:out value="${cri.type}"/>'>
 				</form>
 ```
+<br><br>
+
+### 15.4.3 수정/삭제 페이지에서 검색 처리
+조회 페이지에서 수정/삭제 페이지로의 이동은 GET 방식을 통해서 이동,   
+이동 방식 역시 `<form>` 태그를 이용하는 방식이므로 기존의 `<form>` 태그에 추가적인 type 과 keyword 조건만을 추가함    
+#### views/board/modify.jsp의 일부
+```jsp
+				<form role="form" action="/board/modify" method="post">
+
+					<!-- paging  -->
+					<input type='hidden' name='pageNum'
+						value='<c:out value="${cri.pageNum }"/>'> <input
+						type='hidden' name='amount'
+						value='<c:out value="${cri.amount }"/>'> <input
+						type='hidden' name='keyword'
+						value='<c:out value="${cri.keyword}"/>'> <input
+						type='hidden' name='type' value='<c:out value="${cri.type}"/>'>
+```
+(코드는 sts의 자동 줄마춤시 이렇게 바뀜 몇번 고쳐봤지만 자동 줄맞춤 기능을 안쓸수 없어서 그냥 놔두기로함)   
+<br><br>
+
+수정/삭제 처리는 BoardController에서 redirect 방식으로 동작하므로   
+type과 keyword 조건을 같이 리다이렉트 시에 포함시켜야함
+#### com.crow.controller.BoardController의 일부
+```java
+    @PostMapping("/modify")
+    public String modify(BoardVO board, @ModelAttribute("cri") Criteria cri, RedirectAttributes rttr) {
+
+        log.info("BoardController modify:" + board);
+
+        if (service.modify(board)) {
+            rttr.addFlashAttribute("result", "success");
+        }
+        rttr.addAttribute("pageNum", cri.getPageNum());
+        rttr.addAttribute("amount", cri.getAmount());
+        rttr.addAttribute("type", cri.getType());
+        rttr.addAttribute("keyword", cri.getKeyword());
+
+        return "redirect:/board/list";
+    }
+
+    @PostMapping("/remove")
+    public String remove(@RequestParam("bno") Long bno, @ModelAttribute("cri") Criteria cri, RedirectAttributes rttr) {
+
+        log.info("BoardController: remove..." + bno);
+
+        if (service.remove(bno)) {
+            rttr.addFlashAttribute("reult", "success");
+        }
+
+        rttr.addAttribute("pageNum", cri.getPageNum());
+        rttr.addAttribute("amount", cri.getAmount());
+        rttr.addAttribute("type", cri.getType());
+        rttr.addAttribute("keyword", cri.getKeyword());
+        
+        return "redirect:/board/list";
+    }
+```
+리다이렉트는 GET 방식으로 이루어지기 때문에 추가적인 파라미터를 처리해야함   
+
+modify.jsp에서는 다시 목록으로 이동하는 경우에 필요한 파라미터만 전송하기 위해서`<form>`태그의 모든 내용을   
+지우속 다시 추가하는 방식을 이용했으므로 keyword와 type 역시 추가하도록 JavaScript코드를 수정해야함
+#### modify.jsp의 일부
+```javascript
+<script type="text/javascript">
+	$(document).ready(function() {
+
+		var formObj = $("form");
+
+		$('button').on("click", function(e) {
+
+			e.preventDefault();
+
+			var operation = $(this).data("oper");
+
+			console.log(operation);
+
+			if (operation === 'remove') {
+				formObj.attr("action", "/board/remove");
+				alert("삭제되었습니다")
+			} else if (operation === 'list') {
+				// move list
+				formObj.attr("action", "/board/list").attr("method", "get");
+				var pageNumTag = $("input[name='pageNum']").clone();
+				var amountTag = $("input[name='amount']").clone();
+				var keywordTag = $("input[name='keyword']").clone();
+				var typeTag = $("input[name='type']").clone();
+
+				formObj.empty();
+				formObj.append(pageNumTag);
+				formObj.append(amountTag);
+				formObj.append(keywordTag);
+				formObj.append(typeTag);
+			}
+
+			formObj.submit();
+
+		});
+	});
+</script>
+```
