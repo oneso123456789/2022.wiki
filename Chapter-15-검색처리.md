@@ -575,3 +575,19 @@ selected라는 문자열을 출력하게 해서 화면에서 선택된 항목으
 2022-05-23 오후 6시 56분 15.4.2 조회 페이지에서 검색 처리 전까지함
 
 ### 15.4.2 조회 페이지에서 검색 처리
+목록 페이지에서 조회 페이지로 이동은 이미 `<form>`태그를 이용해서 처리했음   
+다만 조회 페이지는 아직 Criteria의 type과 keyword에 대한 처리가 없기 때문에   
+이 부분을 수정해야함   
+#### views/board/get.jsp의 일부
+```jsp
+				<form id='operForm' action="/board/modify" method="get">
+					<input type='hidden' id='bno' name='bno'
+						value='<c:out value="${board.bno }"/>'> <input
+						type='hidden' name='pageNum'
+						value='<c:out value="${cri.pageNum}"/>'> <input
+						type='hidden' name='amount' value='<c:out value="${cri.amount}"/>'>
+					<input type='hidden' name='keyword'
+						value='<c:out value="${cri.keyword}"/>'> <input
+						type='hidden' name='type' value='<c:out value="${cri.type}"/>'>
+				</form>
+```
