@@ -40,8 +40,29 @@ URL(Uniform Resource Locator)과 URI를 같은 의미로 사용하는 경우가 
 반면에 최근의 웹 페이지들은 대부분 페이지를 이동하면 브라우저 내의 주소 역시 같이 이동하는 방식을 사용
 <br><br>
 
+#### REST 방식
 REST : `Representational State Transfer`의 약어로 하나의 URI는 하나의 고유한    
-리소스(Resource)를 대표하도록 설계된다는 개념에 전송방식을 결합해서 원하는 작업을 지정함
+리소스(Resource)를 대표하도록 설계된다는 개념에 전송방식을 결합해서 원하는 작업을 지정함   
+
+예를 들어 `/board/123`은 게시물 중에서 123번이라는 고유한 의미를 가지도록 설계하고,   
+이에 대한 처리는 GET, POST 방식과 같이 추가적인 정보를 통해서 결정함   
+
+따라서 REST 방식은 `URI + GET/POST/PUT/DELETE/...`과 같이 구성된다고 생각 할 수 있음
+
+Spring은 @RequestMapping이나 @ResponseBody와 같이 REST 방식의 데이터 처리를 위한   
+여러 종류의 어노테이션과 기능이 존재함
+
+REST와 관련해서 알아두어야 하는 어노테이션들은 다음과 같음
+* @RestController : Controller 가 REST 방식을 처리하기 위한 것임을 명시함
+* @ResponseBody : 일반적인 JSP와 같은 뷰로 전달되는 게 아니라 데이터 자체를 전달하기 위한 용도
+* @PathVariable : URL 경로의 있는 값을 파라미터로 추출하려고 할 때 사용
+* @CrossOrigin : Ajax의 크로스 도메인 문제를 해결해주는 어노테이션
+* @RequestBody : JSON 데이터를 원하는 타입으로 바인딩 처리
+
+2022-05-26 오후 8시 53분 16.1 @RestController 전까지함
+
+## 16.1 @RestController
+
 
 
 
