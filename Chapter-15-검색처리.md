@@ -759,3 +759,6 @@ UriComponentsBuilder는 queryParam()이라는 메서드를 이용해서 필요�
      
       return "redirect:/board/list" + cri.getListLink(); }
 ```
+
+**UriComponentsBuillder로 생성된 URL은 화면에서도 유용하게 사용 될 수 있음**   
+**주로 JavaScript를 사용할 수 없는 상황에서 링크를 처리해야 하는 상황에서 사용됨**
