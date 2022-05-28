@@ -62,6 +62,23 @@ Spring은 @RequestMapping이나 @ResponseBody와 같이 REST 방식의 데이터
 2022-05-26 오후 8시 53분 16.1 @RestController 전까지함
 
 ## 16.1 @RestController
+REST 방식에서 가장 먼저 기억해야 하는 점은 서버에서 전송하는 것이 순수한 데이터라는 점임   
+기존의 Controller에서 Model에 데이터를 담아서 JSP 등과 같은 뷰(View)로 전달하는 방식이 아니라   
+기존의 Controller와는 조금 다르게 동작함   
+
+@RestController라는 어노테이션은 스프링4에서부터 추가됨   
+해당 Controller의 모든 메서드의 리턴 타입을 기존과 다르게 처리한다는것을 명시해줌   
+
+@RestController이전에는 @Controller와 메서드 선언부에 @ResponseBody를 이용해서   
+동일한 결과를 만들 수 있었음    
+
+@RestController는 메서드의 리턴 타입으로 사용자가 정의한 클래스 타입을 사용할 수 있고,   
+이를 JSON이나 XML로 자동으로 처리 할 수 있음
+
+### 16.1.1 예제 프로젝트 준비
+예제를 위해 `Spring Legacy Project`를 이용해서 ex03 프로젝트 생성   
+기본패키지는 `com.crow.controller`로 지정함   
+
 
 
 
