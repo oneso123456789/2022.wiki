@@ -336,4 +336,37 @@ height 값을 150보다 작게 하는경우에는 502와 데이터가 전송됨
 (일반 컨트롤러에서도 사용이 가능하지만 REST 방식에서 자주 사용됨)
 
 * @RequestBody : JSON 데이터를 원하는 타입의 객체로 변환해야 하는 경우 주로 사용
+<br><br>
+
+### 16.3.1 @PathVariable
+REST 방식에서는 URL내에 최대한 많은 정보를 담으려고 노력해야함   
+예전에는 `?`뒤에 추가되는 쿼리 스트링(query string)이라는 형태로 파라미터를 이용해서   
+전달되던 데이터들이 REST 방식에서는 경로의 일부로 차용되는 경우가 많음   
+
+스프링 MVC에서는 @PathVariable 어노테이션을 이용해서 URL 상에 경로의 일부를   
+파라미터로 사용가능
+`http://localhost:****/sample/{sno}` or   
+`http://localhost:****/sample/{sno}/page/{pno}`   
+
+위의 URL에서 `{}`로 처리된 부분은 컨트롤러의 메서드에서 변수로 처리가 가능함   
+@PathVariable은 `{}`의 이름을 처리할 때 사용함   
+
+REST 방식에서는 URL 자체에 데이터를 식별할 수 있는 정보들을 표현하는 경우가   
+많으므로 다양한 방식으로 @PathVariable이 사용됨
+
+#### SampleController의 일부
+```java
+    @GetMapping("/product/{cat}/{pid}")
+    public String[] getPath(@PathVariable("cat") String cat, @PathVariable("pid") Integer pid) {
+
+        return new String[] { "category: " + cat, "productid: " + pid };
+    }
+```
+
+@PathVariable을 적용하고 싶은 경우에는 `{ }`를 이용해서 변수명을 지정하고,   
+@PathVariable을 이용해서 지정된 이름의 변숫값을 얻을 수 있음   
+**단 값을 얻을 때에는 int, double과 같은 기본 자료형은 사용할 수 없음**   
+
+브라우저에서 `http://localhost:****/sample/product/gom/0830`로 호출하면   
+cat과 pid 변수의 값으로 처리됨   
 
