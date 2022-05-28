@@ -136,5 +136,159 @@ Spring test 관련 모듈을 추가해줌
 
 ## 16.2 @RestController의 반환 타입
 스프링의 @RestController는 특별히 기존의 @Controller와 다른 점은 없음   
+com.crow.controller 패키지에 SampleController 생성   
 
+#### SampleController 클래스
+```java
+package com.crow.controller;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+import org.apache.commons.logging.Log;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.crow.domain.SampleVO;
+
+import lombok.extern.log4j.Log4j;
+import lombok.extern.log4j.Log4j2;
+
+@RestController
+@RequestMapping("/sample")
+@Log4j
+public class SampleController {
+
+}
+```
+<br>
+
+### 16.2.1 단순 문자열 반환
+@RestController는 JSP와 달리 순수한 데이터를 반환하는 형태이므로 다양한 포맷의   
+데이터를 전송 할 수 있음   
+주로 많이 사용하는 형태는 **일반 문자열, JSON, XML 등임**   
+
+SampleController에 문자열을 반환하는 getText()메서드 구현   
+#### SampleController 클래스
+```java
+package com.crow.controller;
+
+import org.apache.commons.logging.Log;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.crow.domain.SampleVO;
+
+import lombok.extern.log4j.Log4j;
+import lombok.extern.log4j.Log4j2;
+
+@RestController
+@RequestMapping("/sample")
+@Log4j
+public class SampleController {
+
+    @GetMapping(value = "/getText", produces = "text/plain; charset=UTF-8")
+    public String getText() {
+
+        log.info("MIME TYPE: " + MediaType.TEXT_PLAIN_VALUE);
+
+        return "안녕하세요";
+    }
+```
+기존의 @Controller는 문자열을 반환하는 경우에는 JSP 파일의 이름으로 처리하지만,   
+**@RestController의 경우에는 순수한 데이터가 됨**   
+
+@GetMapping에 사용된 produces 속성은 해당 메서드가 생산하는 MIME 타입을 의미함   
+예제와 같이 문자열로 직접 지정할 수도 있고, 메서드 내의 MediaType이라는    
+클래스를 이용도 가능함   
+
+실행된 결과를 보면 produces의 속성값으로 지정된 `text/plain` 결과가 나오는것을 확인가능   
+
+### 16.2.2 객체의 반환
+객체를 반환하는 작업은 JSON이나 XML을 이용함   
+전달된 객체를 생산하기 위해서 `com.crow.domain`패키지를 생성하고,   
+SampleVO.Class를 작성함   
+
+#### SampleVO 클래스
+```java
+package com.crow.domain;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class SampleVO {
+
+    private Integer mno;
+    private String firstName;
+    private String lastName;
+}
+```
+SampleVO클래스는 비어있는 생성자를 만들기 위한 @NoArgsConstructor와   
+모든 속성을 사용하는 생성자를 위한 @AllArgsConstructor 어노테이션을 이용했음   
+
+SampleController에서는 SampleVO를 리턴하는 메서드를 설계함
+#### SampleController 클래스
+```java
+    @GetMapping(value = "/getSample", produces = { MediaType.APPLICATION_JSON_UTF8_VALUE,
+            MediaType.APPLICATION_XML_VALUE })
+    public SampleVO getSample() {
+
+        return new SampleVO(32, "스타", "로드");
+    }
+```
+getSample()은 XML과 JSON 방식의 데이터를 생성할 수 있도록 작성되었음   
+/getSample를 매핑시 XML형태로 데이터 전달됨   
+/getSample.json로 매핑시 기존과 달리 JSON형태로 데이터 전달   
+
+@GetMapping이나 @RequestMapping의 produces 속성은 반드시 지정해야 하는것은 아니므로   
+생략하는 것도 가능함   
+
+### 16.2.3 컬렉션 타입의 객체 반환
+경우에 따라서는 여러 데이터를 한 번에 전송하기 위해서 배열, 리스트.맵 타입의    
+객체를 전송하는 경우도 발생함   
+
+#### SampleController의 일부
+```java
+    @GetMapping(value = "/getList")
+    public List<SampleVO> getList() {
+
+        return IntStream.range(1, 10).mapToObj(i -> new SampleVO(i, i + "First", i + " Last"))
+                .collect(Collectors.toList());
+    }
+```
+getList()는 내부적으로 1부터 10미만까지의 루프를 처리하면서 SampleVO객체를    
+만들어서 List<SampleVO>로 만들어냄    
+
+이 메서드 역시 `/sample/getList`를 호출하면 기본적으로는 XML 데이터를 전송   
+뒤에 확장자를 `.json`으로 처리하면`[]`로 싸여진 JSON형태의 배열 데이터 전송   
+<br>
+
+맵의 경우에는 `키와값을`가지는 하나의 객체로 간주됨
+#### SampleController의 일부
+```java
+    @GetMapping(value = "/getMap")
+    public Map<String, SampleVO> getMap() {
+
+        Map<String, SampleVO> map = new HashMap<>();
+        map.put("First", new SampleVO(111, "그루트", "주니어"));
+
+        return map;
+    }
+```
+Map을 이용하는 경우에는 키에 속하는 데이터는 XML로 변환되는 경우에   
+태그에 이름이 되기 때문에 문자열로 지정함   
+
+### 16.2.4 ResponseEntity 타입
