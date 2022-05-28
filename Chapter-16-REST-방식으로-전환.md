@@ -369,4 +369,33 @@ REST 방식에서는 URL 자체에 데이터를 식별할 수 있는 정보들�
 
 브라우저에서 `http://localhost:****/sample/product/gom/0830`로 호출하면   
 cat과 pid 변수의 값으로 처리됨   
+<br>
+
+### 16.3.2 @RequestBody
+@RequestBody는 전달된 요청(request)의 내용(body)을 이용해서 해당 파라미터의   
+타입으로 변환을 요구함   
+
+내부적으로는 HttpMessageConverter 타입의 객체들을 이용해서 다양한 포맷의 입력 데이터를   
+변환할 수 있음   
+
+**대부분의 경우에는 JSON 데이터를 서버에 보내서 원하는 타입의 객체로 변환하는 용도로**   
+**사용되지만, 경우에 따라서는 원하는 포맷의 데이터를 보내고,**   
+**이를 해석해 원하는 타입으로 사용하기도 함**   
+
+변환 예제를 위해서 `com.crow.domain` 패키지에 `Ticket` 클래스를 정의함   
+#### Ticket 클래스
+```
+package com.crow.domain;
+
+import lombok.Data;
+
+@Data
+public class Ticket {
+
+    private int tno;
+    private String owner;
+    private String grade;
+}
+```
+Ticket 클래스의 번호(bno), 소유주(owner), 등급(grade)를 지정
 
