@@ -237,8 +237,8 @@ public class SampleVO {
     private String lastName;
 }
 ```
-SampleVO클래스는 비어있는 생성자를 만들기 위한 @NoArgsConstructor와   
-모든 속성을 사용하는 생성자를 위한 @AllArgsConstructor 어노테이션을 이용했음   
+**SampleVO클래스는 비어있는 생성자를 만들기 위한 @NoArgsConstructor와**   
+**모든 속성을 사용하는 생성자를 위한 @AllArgsConstructor 어노테이션을 이용했음**   
 
 SampleController에서는 SampleVO를 리턴하는 메서드를 설계함
 #### SampleController 클래스
