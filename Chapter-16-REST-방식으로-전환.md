@@ -109,7 +109,7 @@ jackson-databind 라이브러리는 나중에 브라우저에 객체를 JSON이�
 **XML과 더불어 가장 많이 사용되는 데이터 표현 방식임**    
 <br><br>
 
-또한 XML의 처리는 jackson-dataformat-xm 라이브러리를 이용함
+또한 XML의 처리는 jackson-dataformat-xml 라이브러리를 이용함
 (이 라이브러리 역시 책의 버전은 2.9.6이지만 나는 2.13.2버전을 이용)    
 
 테스트 할 때는 직접 Java 인스턴스를 JSON 타입의 문자열로 변환해야 하는 일들도 있으므로   
