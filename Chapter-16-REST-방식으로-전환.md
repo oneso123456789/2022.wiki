@@ -294,4 +294,35 @@ Map을 이용하는 경우에는 키에 속하는 데이터는 XML로 변환되�
 ### 16.2.4 ResponseEntity 타입
 REST 방식으로 호출하는 경우는 화면 자체가 아니라 데이터 자체를 전송하는 방식으로   
 처리되기 때문에 데이터를 요청한 쪽에서는 정상적인 데이터인지 비정상적인 데이터   
-인지를 구분할 수 있는 확실한 방법을 제공해야함
+인지를 구분할 수 있는 확실한 방법을 제공해야함   
+<br>
+
+ResponseEntity는 데이터와 함께 HTTP 헤더의 상태 메시지 등을 같이 전달하는   
+용도로 사용함   
+HTTP의 상태 코드와 에러 메시지 등을 함께 전다랄 수 있기 때문에   
+받는 입장에서는 확실한 결과를 알 수 있음   
+
+#### SampleController의 일부
+```java
+    @GetMapping(value = "/check", params = { "height", "weight" })
+    public ResponseEntity<SampleVO> check(Double height, Double weight) {
+
+        SampleVO vo = new SampleVO(0, "" + height, "" + weight);
+
+        ResponseEntity<SampleVO> result = null;
+
+        if (height < 150) {
+            result = ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(vo);
+        } else {
+            result = ResponseEntity.status(HttpStatus.OK).body(vo);
+        }
+
+        return result;
+    }
+```
+check()는 반드시 height 와 weight를 파라미터로 전달 받음  
+이때 만일 height값이 150보다 작다면 502(bad gateway) 상태코드와 데이터를 전송하고   
+그렇지 않다면 200(ok) 코드와 데이터를 전송함   
+
+즉 `/sample/check.json?height=140&weight=65`와 같이 JSON 타입의 데이터를 요구하고,   
+height 값을 150보다 작게 하는경우에는 502와 데이터가 전송됨
