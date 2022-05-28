@@ -399,3 +399,24 @@ public class Ticket {
 ```
 Ticket 클래스의 번호(bno), 소유주(owner), 등급(grade)를 지정
 
+Ticket을 사용하는 메서드 convert()를 SampleController에 추가함
+#### SampleController의 일부
+```java
+    @PostMapping("/ticket")
+    public Ticket convert(@RequestBody Ticket ticket) {
+        
+        log.info("convert......ticket" + ticket);
+        
+        return ticket;
+    }
+```
+SampleController의 다른 메서드와 달리 @PostMapping이 적용된 것을 볼 수 있음   
+이것은 @RequestBody가 말 그대로 요청(request)한 내용(body)을 처리하기 때문에   
+일반적인 파라미터 전달방식을 사용할 수 없기 때문임   
+
+작성한 convert()에 대한 테스트는 REST 방식의 테스트를 학습한 후 진행   
+<br><br>
+
+2022-05-28 오후 8시 48분 16.4 REST 방식의 테스트 전까지함
+
+## 16.4 REST 방식의 테스트
