@@ -91,7 +91,7 @@ jackson-databind 라이브러리는 나중에 브라우저에 객체를 JSON이�
 
 
 #### JSON이란
-`JavaScript Object Notation`의 약어로 구조가 있는 데티러를 `{}`로 묶고   
+`JavaScript Object Notation`의 약어로 구조가 있는 데이터를 `{}`로 묶고   
 키와 값을 구성하는 경량의 데이터 포맷임   
 프로그래밍 언어에서 말하는 객체(Object)들의 구조는 `{}`를 이용해서 표현할 수 있음
 ```json
