@@ -385,7 +385,7 @@ cat과 pid 변수의 값으로 처리됨
 
 변환 예제를 위해서 `com.crow.domain` 패키지에 `Ticket` 클래스를 정의함   
 #### Ticket 클래스
-```
+```java
 package com.crow.domain;
 
 import lombok.Data;
