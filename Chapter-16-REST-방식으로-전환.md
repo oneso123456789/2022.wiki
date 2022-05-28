@@ -132,8 +132,9 @@ Spring test 관련 모듈을 추가해줌
             <version>${org.springframework-version}</version>
         </dependency>
 ```
+<br><br>
 
-
-
+## 16.2 @RestController의 반환 타입
+스프링의 @RestController는 특별히 기존의 @Controller와 다른 점은 없음   
 
 
