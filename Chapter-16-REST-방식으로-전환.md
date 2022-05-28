@@ -325,4 +325,15 @@ check()는 반드시 height 와 weight를 파라미터로 전달 받음
 그렇지 않다면 200(ok) 코드와 데이터를 전송함   
 
 즉 `/sample/check.json?height=140&weight=65`와 같이 JSON 타입의 데이터를 요구하고,   
-height 값을 150보다 작게 하는경우에는 502와 데이터가 전송됨
+height 값을 150보다 작게 하는경우에는 502와 데이터가 전송됨   
+<br><br>
+
+## 16.3 @RestController에서 파라미터
+@RestController는 기존의 @Controller에서 사용하던 일반적인 타입이나 사용자가   
+정의한 타입(클래스)을 사용함   
+여기에 추가로 몇 가지 어노테이션을 이용하는 경우가 있음
+* @PathVariable : URL 경로의 일부를 파라미터로 사용할 때 이용   
+(일반 컨트롤러에서도 사용이 가능하지만 REST 방식에서 자주 사용됨)
+
+* @RequestBody : JSON 데이터를 원하는 타입의 객체로 변환해야 하는 경우 주로 사용
+
