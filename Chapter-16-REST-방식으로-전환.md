@@ -168,6 +168,7 @@ public class SampleController {
 
 }
 ```
+작성중 @Log4j(log처리) 오류 발생 디버깅일지 2022-05-28 참고   
 <br>
 
 ### 16.2.1 단순 문자열 반환
