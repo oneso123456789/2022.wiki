@@ -83,10 +83,12 @@ pom.xml의 스프링 버전은 5.0.7 Java버전이나 Maven Complile 버전은 1
 프로젝트를 업데이트해줌   
 
 작성된 프로젝트에는 우선적으로 JSON 데이터를 처리하기 위한 jackson-databind라는   
-라이브러리를 추가해줌  
+라이브러리를 추가해줌   
+(버전은 책은 2.9.6이지만 나는 2.13.2.2사용함 제일 최근버전에서 하나 전 버전임)   
  
 jackson-databind 라이브러리는 나중에 브라우저에 객체를 JSON이라는 포맷의 문자열로   
 변환시켜 전송할때 필요함   
+
 
 #### JSON이란
 `JavaScript Object Notation`의 약어로 구조가 있는 데티러를 `{}`로 묶고   
@@ -103,6 +105,34 @@ jackson-databind 라이브러리는 나중에 브라우저에 객체를 JSON이�
     "회사": "경기 수원시 팔달구 우만동"
  }
 ```
+**구조를 표현한 문자열은 프로그래밍 언어에 관계 없이 사용할 수 있기 때문에**   
+**XML과 더불어 가장 많이 사용되는 데이터 표현 방식임**    
+<br><br>
+
+또한 XML의 처리는 jackson-dataformat-xm 라이브러리를 이용함
+(이 라이브러리 역시 책의 버전은 2.9.6이지만 나는 2.13.2버전을 이용)    
+
+테스트 할 때는 직접 Java 인스턴스를 JSON 타입의 문자열로 변환해야 하는 일들도 있으므로   
+gson 라이브러리도 추가함    
+(책의 버전은 2.8.2이지만 나는 2.8.9 사용)   
+
+작성된 프로젝트의 서블릿 버전을 수정하고,Lombok 관련 설정을 추가해줌   
+서블릿 버전은 3.1.0 Lombok은 1.18.0    
+
+
+jackson 라이브러리들과 다르게 Lombok과 servlet버전을 예전 버전을 사용하는 이유는   
+보안이슈가 발견된 부분이 없거나 적어서 사용했음   
+
+마지막으로 테스트를 위해서 JUnit 버전을 4.13.1로 변경(책은 4.12),    
+Spring test 관련 모듈을 추가해줌
+```xml
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <version>${org.springframework-version}</version>
+        </dependency>
+```
+
 
 
 
