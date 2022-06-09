@@ -1,4 +1,6 @@
-#스프링의 3대 요소(Spring Triangle)   
+#스프링의 3대 요소(Spring Triangle)
+지금은 링크의 내용을 그대로 가지고 왔지만 시간이 날때 나의 해석을 달아야 한다고 생각이 듬   
+(https://velog.io/@meme2367/%EC%8A%A4%ED%94%84%EB%A7%81-%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%95%B5%EA%B8%80Spring-Triangle-IoC-AOP-PSA)
 
 ## 1. 제어 역전 (IoC, Inversion of Control)
 라이브러리와 다르게 모든 프레임워크에는 IoC 개념이 적용되어있다.
@@ -24,12 +26,27 @@ AOP 구현 방법에는
 
 AOP 용어
 
-    Advice : 언제 공통 기능을 적용할 지를 정의.(메서드를 호출하기 전/후)
-    Weaving : Advice를 핵심 로직 코드에 적용하는 것을 말함.
-    Jointpoint : Aspect를 적용할 타겟
-    Pointcut : Jointpoint 의 부분 집합으로 실제로 Advice가 적용되는 Jointpoint 를 나타낸다. 스프링에서는 정규표현식이나 AspectJ 문법을 이용하여 정의.
-    Aspect : 여러 객체에 공통으로 적용되는 기능을 트랜잭션이나 보안 등이 Aspect의 예시
-    Around, Before,After,,,
+    Advice : 언제 공통 기능을 적용할 지를 정의.(메서드를 호출하기 전/후)   
+    Weaving : Advice를 핵심 로직 코드에 적용하는 것을 말함.   
+    Jointpoint : Aspect를 적용할 타겟   
+    Pointcut : Jointpoint 의 부분 집합으로 실제로 Advice가 적용되는 Jointpoint 를 나타낸다. 스프링에서는 정규표현식이나 AspectJ 문법을 이용하여 정의.   
+    Aspect : 여러 객체에 공통으로 적용되는 기능을 트랜잭션이나 보안 등이 Aspect의 예시   
+    Around, Before,After,,,   
+
+## 3. 추상화 서비스(PSA, Portable Service Abstraction)
+
+외부 라이브러리들을 POJO로 사용할 수 있도록 일종의 껍데기를 씌워 추상화한 것으로, 스프링에서 추상화된 서비스들을 자바 언어로 자유롭게 사용할 수 있게 된다. 편의성을 제공해주고 완전히 다른 기술 스택으로도 애플리케이션이 작동할 수 있도록 해주어 코드를 바꿀 일이 줄어들게된다.   
+
+ex)
+1. org.mybatis.spring은 mybatis를 스프링에서 POJO로 사용할 수 있게끔 추상화한 패키지이다.   
+2. spring mvc에서의 service abstraction : @Controller,@RequestMapping,,,   
+3. @Transactional : 트랜잭션의 대표 속성 all or nothing 기능을 이 어노테이션으로 트랜잭션 처리가 가능.   
+4. 스프링 캐시 @Cacheable , @CacheEvict,,,   
+5. 네티, 톰캣,제티,언더토우,,   
+6. Servlet, Reactive,,,   
++ POJO   
+
+Plain Old Java Object, 순수한 자바로 작성된 객체   
 
 
 
