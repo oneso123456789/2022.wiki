@@ -1,5 +1,5 @@
-#스프링의 3대 요소(Spring Triangle)
-지금은 링크의 내용을 그대로 가지고 왔지만 시간이 날때 나의 해석을 달아야 한다고 생각이 듬   
+# 스프링의 3대 요소(Spring Triangle)
+지금은 [meme2367.log]의 내용을 그대로 가지고 왔지만 시간이 날때 나의 해석을 달아야 한다고 생각이 듬   
 (https://velog.io/@meme2367/%EC%8A%A4%ED%94%84%EB%A7%81-%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%95%B5%EA%B8%80Spring-Triangle-IoC-AOP-PSA)
 
 ## 1. 제어 역전 (IoC, Inversion of Control)
