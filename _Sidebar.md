@@ -18,3 +18,7 @@
    * ## Part 4
       * ### [16.REST 방식으로 전환](https://github.com/oneso123456789/2022/wiki/Chapter-16-REST-%EB%B0%A9%EC%8B%9D%EC%9C%BC%EB%A1%9C-%EC%A0%84%ED%99%98)
 
+
+# 코드로 배우는 스프링부트 웹 프로젝트 공부
+   * ## Part 01
+      * ### [01 프로젝트 준비 ~ 02 Maria DB와 Spring Data JPA]()
