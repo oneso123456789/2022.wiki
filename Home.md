@@ -8,7 +8,6 @@ IOC/DI를 묶어서도 많이 정리하지만 따로 했음
 장점은 개발자의 부담이 줄어서 핵심 로직에 집중할수있다는점임
 
 ## 스프링 DI(Dependency Injection):
-스프링이 제공하는 의존 관계 주입 기능
 의존적인 객체를 직접 생성하거나 제어하는게 아니라, 필요한 객체를 외부에서 밀어 넣는방식
 
 사용시 모듈 간의 결합도가 낮아지고 유연성이 높아져서 유연한 구조를 가질수있음
@@ -27,6 +26,11 @@ Web 레이어, Business 레이어, Data 레이어)
 AOP를 사용하여 로깅,트랜잭션 관리, 시큐리티 에서의 적용 등 AspectJ와 같이 완벽하게 구현된
 AOP와 통합하여 사용 가능함
 
+
+## 출처
+코드로 배우는 스프링 웹 프로젝트
+https://steady-coding.tistory.com/600#
+https://guy-who-writes-sourcecode.tistory.com/40
 
 
 
