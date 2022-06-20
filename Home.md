@@ -8,29 +8,35 @@ IOC/DI를 묶어서도 많이 정리하지만 따로 했음
 장점은 개발자의 부담이 줄어서 핵심 로직에 집중할수있다는점임
 
 ## 스프링 DI(Dependency Injection):
-의존적인 객체를 직접 생성하거나 제어하는게 아니라, 필요한 객체를 외부에서 밀어 넣는방식
+객체 사이의 의존 관계를 외부에서 결정하고 주입하는것임   
 
-사용시 모듈 간의 결합도가 낮아지고 유연성이 높아져서 유연한 구조를 가질수있음
+장점은 주입받는 대상이 변하더라도 그 구현 자체를 수정할 일이 없어 재사용이 높은 코드가 됨   
 
 ## 스프링 PSA (Portable Service Abstraction):
-일관성 있는 서비스 추상화
-대표적으로 JDBC가 존재함 
-어떠한 DB를 사용하더라도 공통된 방식으로 코드 작성
+일관성 있는 서비스 추상화  
+대표적으로 JDBC가 존재함   
+어떠한 DB를 사용하더라도 공통된 방식으로 코드 작성   
 
 
 ## Spring AOP (Aspect - Oriented Programming):
+관점 지향 프로그래밍이며   
+어떤 로직을 기준으로 핵심적인 관점, 부가적인 관점으로 나누어서 보고   
+그 관점을 기준으로 각각 모듈화 하겠다는 것임   
+(모듈화는 어떤 공통된 로직이나 기능을 하나의 단위로 묶는 것을 말함)   
 
-(스프링에선 특별한 경우를 제외하면 MVC 웹기준 
-Web 레이어, Business 레이어, Data 레이어)
+
+장점은 각 로직에서 로깅, 트랜잭션과 같은 반복되는 기능을 모듈화 해서 재사용할수있음 OOP를 더 잘 구현가능
  
 AOP를 사용하여 로깅,트랜잭션 관리, 시큐리티 에서의 적용 등 AspectJ와 같이 완벽하게 구현된
 AOP와 통합하여 사용 가능함
 
 
 ## 출처
-코드로 배우는 스프링 웹 프로젝트
-https://steady-coding.tistory.com/600#
-https://guy-who-writes-sourcecode.tistory.com/40
+코드로 배우는 스프링 웹 프로젝트   
+https://steady-coding.tistory.com/600#   
+https://guy-who-writes-sourcecode.tistory.com/40   
+https://engkimbs.tistory.com/746   
+
 
 
 
